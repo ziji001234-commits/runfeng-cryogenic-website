@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+import { getProjects } from '../lib/wordpress';
+
+const wpProjects = await getProjects();
+const projects = wpProjects.length > 0 ? wpProjects.map(project => ({
+  id: project.id,
+  title: project.title.rendered,
+  category: project.acf.location || "Industrial", // Fallback mapping based on available fields
+  year: project.acf.date ? new Date(project.acf.date).getFullYear() : "2023",
+  image: project._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/images/projects/industrial-steel.jpg",
+  description: project.content.rendered.replace(/<[^>]*>?/gm, '').substring(0, 150) + "...", // Strip HTML for description
+  highlights: project.acf.capacity ? [project.acf.capacity, project.acf.temperature || "Low Temp"] : ["High Efficiency", "Reliable Performance"]
+})) : [
+  {
+    id: 1,
+    title: "Medical Gas System for Shanghai Hospital",
+    category: "Medical",
+    year: "2023",
+    image: "/images/projects/medical-hospital.jpg",
+    description: "Designed and installed a complete medical gas system for a Shanghai Grade 3A hospital, including storage, vaporization, and distribution systems for oxygen, nitrogen, and compressed air.",
+    highlights: ["Fully automatic control system", "24-hour remote monitoring", "Energy-efficient design"]
+  },
+  {
+    id: 2,
+    title: "Industrial Gas System for Jiangsu Steel Plant",
+    category: "Industrial",
+    year: "2022",
+    image: "/images/projects/industrial-steel.jpg",
+    description: "Designed and installed a large-scale industrial gas system for a Jiangsu steel plant, including storage and distribution systems for oxygen, nitrogen, and argon.",
+    highlights: ["High-flow gas supply", "Intelligent pressure control", "Safety interlock system"]
+  },
+  {
+    id: 3,
+    title: "LNG Fueling Station in Guangdong",
+    category: "Energy",
+    year: "2023",
+    image: "/images/projects/lng-station.jpg",
+    description: "Designed and installed an LNG storage and vaporization system for a Guangdong LNG fueling station, meeting the refueling needs of LNG vehicles.",
+    highlights: ["Fast refueling system", "Smart metering system", "Safety monitoring system"]
+  }
+];
+
+const testimonials = [
+  {
+    name: "Dr. Zhang",
+    company: "Shanghai Grade 3A Hospital",
+    rating: 5,
+    text: "The medical gas system provided by Runfeng Cryogenics operates stably with timely service response. They are a trusted partner."
+  },
+  {
+    name: "Manager Li",
+    company: "Jiangsu Steel Plant",
+    rating: 5,
+    text: "Runfeng Cryogenics' industrial gas system helped us improve production efficiency and reduce operating costs. A very professional team."
+  },
+  {
+    name: "General Manager Wang",
+    company: "Guangdong Energy Company",
+    rating: 5,
+    text: "Runfeng Cryogenics' LNG fueling station solution is well-designed with high construction quality, providing strong support for our business development."
+  }
+];
+---
+
+<Layout title="Projects - Runfeng Cryogenics">
+  <Navbar />
+  
+  <!-- Hero Section -->
+  <section class="relative h-64 md:h-80">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/hero/factory-view1.jpg');">
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 to-slate-900/60"></div>
+    </div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <div class="text-center text-white">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Projects</h1>
+        <p class="text-lg opacity-90">Our Successful Projects and Case Studies</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Overview -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Projects</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2 mb-6">Our Success Stories</h2>
+          <p class="text-slate-600 mb-6 leading-relaxed">
+            Runfeng Cryogenics has successfully provided high-quality cryogenic equipment and solutions for customers in various industries, covering medical, industrial, energy, food, and other fields. Our projects are located across the country, creating significant value for our customers.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">Medical Industry</h3>
+                <p class="text-slate-600">Providing medical gas solutions for multiple Grade 3A hospitals nationwide, ensuring safe and stable supply of oxygen and other medical gases.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">Industrial Industry</h3>
+                <p class="text-slate-600">Providing industrial gas storage and distribution system solutions for steel, chemical, electronics, and other industries.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">Energy Industry</h3>
+                <p class="text-slate-600">Providing storage and vaporization system solutions for LNG fueling stations, power plants, and other energy projects.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="relative z-10 rounded-lg overflow-hidden shadow-xl">
+            <img src="/images/hero/workshop.jpg" alt="Projects" class="w-full h-auto">
+          </div>
+          <div class="absolute top-6 right-6 w-64 h-64 bg-[#00AEEF]/10 rounded-lg -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Featured Projects</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2">Our Featured Projects</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {projects.map(project => (
+          <div class="project-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all">
+            <div class="relative h-64 overflow-hidden">
+              <img src={project.image} alt={project.title} class="w-full h-full object-cover transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <h3 class="text-xl font-bold text-white">{project.title}</h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="bg-[#00AEEF]/10 text-[#00AEEF] text-xs font-bold px-3 py-1 rounded-full">{project.category}</span>
+                <span class="bg-slate-100 text-slate-600 text-xs font-bold px-3 py-1 rounded-full">{project.year}</span>
+              </div>
+              <p class="text-slate-600 mb-4">
+                {project.description}
+              </p>
+              <div class="mb-6">
+                <h4 class="font-bold text-slate-700 mb-2">Project Highlights:</h4>
+                <ul class="space-y-2">
+                  {project.highlights.map(highlight => (
+                    <li class="flex items-center gap-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#00AEEF]">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                      <span class="text-slate-600">{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <button class="w-full bg-[#003366] text-white py-3 rounded-lg hover:bg-[#004488] transition-colors flex items-center justify-center gap-2">
+                View Details
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Client Testimonials -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Testimonials</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2">What Our Clients Say</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {testimonials.map(testimonial => (
+          <div class="testimonial-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all p-8">
+            <div class="mb-6">
+              <div class="flex text-yellow-400 mb-4">
+                {Array(testimonial.rating).fill(0).map(() => (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                ))}
+              </div>
+              <p class="text-slate-600 italic">
+                "{testimonial.text}"
+              </p>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-slate-200 rounded-full overflow-hidden">
+                <img src="/images/avatars/default.jpg" alt="Client Avatar" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800">{testimonial.name}</h4>
+                <p class="text-slate-600 text-sm">{testimonial.company}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Stats -->
+  <section class="py-20 bg-[#003366]">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-4xl md:text-5xl font-bold text-white mb-2">500+</div>
+          <div class="text-white/80">Successful Projects</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-bold text-white mb-2">30+</div>
+          <div class="text-white/80">Industries Served</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-bold text-white mb-2">200+</div>
+          <div class="text-white/80">Partner Clients</div>
+        </div>
+        <div>
+          <div class="text-4xl md:text-5xl font-bold text-white mb-2">10+</div>
+          <div class="text-white/80">Years Experience</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-6">
+      <div class="bg-white rounded-2xl shadow-lg p-12 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mb-6">Ready to Start Your Project?</h2>
+        <p class="text-slate-600 mb-8 max-w-2xl mx-auto">
+          Regardless of your project size, we can provide you with professional cryogenic solutions. Contact our team for detailed project consultation and quotes.
+        </p>
+        <a href="/contact" class="inline-block bg-[#00AEEF] text-white px-8 py-4 rounded-lg hover:bg-[#0090D0] transition-colors font-bold text-lg">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  .project-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .testimonial-card:hover {
+    transform: translateY(-5px);
+  }
+</style>

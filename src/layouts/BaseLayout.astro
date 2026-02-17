@@ -1,0 +1,79 @@
+---
+import { SEO } from "astro-seo";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  lang?: string;
+  ogType?: "website" | "article";
+  keywords?: string;
+}
+
+const {
+  title,
+  description = "Runfeng Cryogenic is a leading manufacturer of cryogenic storage tanks, dewar cylinders, and microbulk systems. ASME/GB/CE certified. 20+ years experience. Export to 50+ countries. LOX, LIN, LAr, LCO2, LNG tanks available.",
+  image = "/images/company/factory-1.jpg",
+  lang = "en",
+  ogType = "website",
+  keywords = "cryogenic storage tank, LOX tank, LIN tank, LAr tank, LCO2 tank, LNG tank, dewar cylinder, microbulk system, cryogenic vessel, pressure vessel, ASME certified, China manufacturer",
+} = Astro.props;
+
+const siteURL = Astro.site || import.meta.env.SITE_URL || "http://45.114.124.25";
+const canonicalURL = new URL(Astro.url.pathname, siteURL);
+
+const fullTitle = title.includes("Runfeng") ? title : `${title} | Runfeng Cryogenic`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Runfeng Cryogenic Equipment Co., Ltd." />
+    <meta name="geo.region" content="CN" />
+    <meta name="geo.placename" content="China" />
+    
+    <SEO
+      title={fullTitle}
+      description={description}
+      canonical={canonicalURL.toString()}
+      openGraph={{
+        basic: {
+          title: fullTitle,
+          type: ogType,
+          image: new URL(image, siteURL).toString(),
+        },
+        optional: {
+          description: description,
+          siteName: "Runfeng Cryogenic",
+          locale: "en_US",
+        }
+      }}
+      twitter={{
+        card: "summary_large_image",
+        site: "@runfengcryo",
+        title: fullTitle,
+        description: description,
+        image: new URL(image, siteURL).toString(),
+      }}
+      extend={{
+        link: [
+          { rel: "icon", href: "/favicon.svg" },
+          { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        ],
+        meta: [
+          { name: "theme-color", content: "#003366" },
+          { name: "msapplication-TileColor", content: "#003366" },
+        ],
+      }}
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

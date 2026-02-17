@@ -1,0 +1,560 @@
+---
+/**
+ * 新闻详情页面 - News Detail Page
+ * Runfeng Cryogenics - 低温压力容器制造商
+ * 
+ * 设计风格: Linear/Vercel/Apple 现代简约风格
+ * 技术栈: Astro + Tailwind CSS
+ */
+
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ReadingProgress from "../../components/ReadingProgress.astro";
+import BackToTop from "../../components/BackToTop.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import SocialShare from "../../components/SocialShare.astro";
+import ArticleImageLightbox from "../../components/ArticleImageLightbox.astro";
+import RelatedNews from "../../components/RelatedNews.astro";
+import { getPosts, getPostBySlug, transformWordPressPost, getRelatedPosts, stripHtml } from "../../lib/wordpress";
+import { COMPANY_INFO } from "../../config/company-info";
+
+// 静态路径生成
+export async function getStaticPaths() {
+  const wpPosts = await getPosts();
+  return wpPosts.map((post) => ({
+    params: { id: post.slug },
+    props: { slug: post.slug },
+  }));
+}
+
+const { slug } = Astro.props;
+let newsItem = null;
+
+// 获取文章数据
+const wpPost = await getPostBySlug(slug);
+if (wpPost) {
+  newsItem = transformWordPressPost(wpPost);
+}
+
+// 404 处理
+if (!newsItem) {
+  return Astro.redirect('/404');
+}
+
+// 获取相关文章
+const relatedPosts = await getRelatedPosts(newsItem.id, newsItem.category, 3);
+const transformedRelatedPosts = relatedPosts.map(p => transformWordPressPost(p));
+
+// 从内容中提取标题用于目录
+function extractHeadings(content: string): Array<{ id: string; text: string; level: number }> {
+  const headings: Array<{ id: string; text: string; level: number }> = [];
+  const regex = /<h([2-3])[^>]*>(.*?)<\/h\1>/gi;
+  let match;
+  
+  while ((match = regex.exec(content)) !== null) {
+    const level = parseInt(match[1]);
+    const text = stripHtml(match[2]);
+    const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    headings.push({ id, text, level });
+  }
+  
+  return headings;
+}
+
+// 为内容中的标题添加 ID
+function addHeadingIds(content: string): string {
+  return content.replace(/<h([2-3])([^>]*)>(.*?)<\/h\1>/gi, (match, level, attrs, text) => {
+    const plainText = stripHtml(text);
+    const id = plainText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    return `<h${level} id="${id}"${attrs}>${text}</h${level}>`;
+  });
+}
+
+const headings = extractHeadings(newsItem.content);
+const processedContent = addHeadingIds(newsItem.content);
+
+// 计算阅读时间（如果后端没有提供）
+const wordCount = stripHtml(newsItem.content).split(/\s+/).length;
+const calculatedReadTime = Math.max(1, Math.ceil(wordCount / 200));
+const readTime = newsItem.readTime || `${calculatedReadTime} min read`;
+
+// 分类映射
+const categoryLabels: Record<string, string> = {
+  company: 'Company News',
+  industry: 'Industry News',
+  product: 'Product News',
+  technology: 'Technology',
+  default: 'News'
+};
+
+const categoryLabel = categoryLabels[newsItem.category] || categoryLabels.default;
+
+// 页面URL
+const pageUrl = Astro.site 
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : `https://runfengcryo.com/news/${slug}`;
+
+// Schema.org 结构化数据
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": newsItem.title,
+  "image": newsItem.image ? [newsItem.image] : [],
+  "datePublished": wpPost?.date || newsItem.date,
+  "dateModified": newsItem.modified || newsItem.date,
+  "author": {
+    "@type": "Organization",
+    "name": COMPANY_INFO.shortName,
+    "url": "https://runfengcryo.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": COMPANY_INFO.shortName,
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://runfengcryo.com/images/logo.png"
+    }
+  },
+  "description": newsItem.excerpt,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": pageUrl
+  },
+  "articleSection": categoryLabel,
+  "inLanguage": "en"
+};
+
+// 面包屑结构化数据
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://runfengcryo.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "News",
+      "item": "https://runfengcryo.com/news"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": newsItem.title,
+      "item": pageUrl
+    }
+  ]
+};
+---
+
+<Layout 
+  title={`${newsItem.title} | ${COMPANY_INFO.shortName}`}
+  description={newsItem.excerpt}
+  image={newsItem.image}
+  lang="en"
+  ogType="article"
+>
+  <!-- 结构化数据 -->
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  
+  <!-- Open Graph 元标签 -->
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content={wpPost?.date || newsItem.date} />
+  <meta property="article:modified_time" content={newsItem.modified || newsItem.date} />
+  <meta property="article:section" content={categoryLabel} />
+  <meta property="article:author" content={COMPANY_INFO.shortName} />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:label1" content="Written by" />
+  <meta name="twitter:data1" content={COMPANY_INFO.shortName} />
+  <meta name="twitter:label2" content="Reading time" />
+  <meta name="twitter:data2" content={readTime} />
+  
+  <!-- 交互组件 -->
+  <ReadingProgress />
+  <BackToTop />
+  <ArticleImageLightbox />
+  
+  <Navbar />
+  
+  <main class="min-h-screen bg-slate-50">
+    <!-- Hero 区域 -->
+    <section class="relative h-[60vh] min-h-[500px] max-h-[700px] overflow-hidden">
+      <!-- 背景图片 -->
+      <div class="absolute inset-0">
+        <img
+          src={newsItem.image}
+          alt={newsItem.title}
+          class="w-full h-full object-cover"
+          loading="eager"
+          onerror="this.src='https://placehold.co/1920x1080/1e293b/ffffff?text=Runfeng+Cryogenics'"
+        />
+        <!-- 渐变遮罩 -->
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/50 to-transparent"></div>
+      </div>
+      
+      <!-- 内容 -->
+      <div class="relative h-full flex items-end">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-12 lg:pb-16">
+          <div class="max-w-4xl">
+            <!-- 面包屑导航 -->
+            <nav class="flex items-center gap-2 text-sm text-slate-300 mb-6" aria-label="Breadcrumb">
+              <a href="/" class="hover:text-white transition-colors duration-200">Home</a>
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+              <a href="/news" class="hover:text-white transition-colors duration-200">News</a>
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+              <span class="text-cyan-400 truncate max-w-[200px]">{categoryLabel}</span>
+            </nav>
+            
+            <!-- 分类标签 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-cyan-500/90 backdrop-blur-sm text-white text-sm font-bold rounded-full mb-6 uppercase tracking-wider shadow-lg shadow-cyan-500/25">
+              <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+              {categoryLabel}
+            </div>
+            
+            <!-- 标题 -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white mb-6 leading-tight tracking-tight">
+              {newsItem.title}
+            </h1>
+            
+            <!-- 元信息 -->
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-slate-300 text-sm sm:text-base">
+              <!-- 作者 -->
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-white text-sm font-bold shadow-lg shadow-cyan-500/25">
+                  RF
+                </div>
+                <div>
+                  <p class="text-white font-semibold">{COMPANY_INFO.shortName}</p>
+                  <p class="text-xs text-slate-400">Editorial Team</p>
+                </div>
+              </div>
+              
+              <span class="hidden sm:block w-px h-8 bg-slate-600"></span>
+              
+              <!-- 发布日期 -->
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <time datetime={wpPost?.date || newsItem.date}>{newsItem.date}</time>
+              </div>
+              
+              <!-- 阅读时间 -->
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{readTime}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 底部装饰波浪 -->
+      <div class="absolute bottom-0 left-0 right-0">
+        <svg class="w-full h-8 text-slate-50" viewBox="0 0 1440 32" preserveAspectRatio="none">
+          <path fill="currentColor" d="M0,32 L1440,32 L1440,0 C1200,32 240,32 0,0 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 内容区域 -->
+    <section class="py-12 lg:py-16">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- 主内容 -->
+          <article class="lg:col-span-8">
+            <!-- 文章卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+              <!-- 文章正文 -->
+              <div class="p-6 sm:p-8 lg:p-10">
+                <div 
+                  class="prose prose-lg prose-slate max-w-none 
+                    prose-headings:text-slate-900 prose-headings:font-bold prose-headings:tracking-tight
+                    prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-3 prose-h2:border-b prose-h2:border-slate-100
+                    prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+                    prose-p:text-slate-600 prose-p:leading-relaxed prose-p:mb-6
+                    prose-a:text-cyan-600 prose-a:no-underline prose-a:font-medium hover:prose-a:underline
+                    prose-img:rounded-xl prose-img:shadow-sm prose-img:cursor-zoom-in prose-img:transition-all prose-img:hover:shadow-lg
+                    prose-blockquote:border-l-4 prose-blockquote:border-cyan-500 prose-blockquote:bg-cyan-50 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-lg prose-blockquote:not-italic
+                    prose-code:text-cyan-600 prose-code:bg-cyan-50 prose-code:px-2 prose-code:py-0.5 prose-code:rounded
+                    prose-ul:my-6 prose-li:my-1
+                    prose-ol:my-6
+                    prose-strong:text-slate-900
+                    prose-hr:border-slate-200 prose-hr:my-10"
+                  set:html={processedContent}
+                />
+              </div>
+              
+              <!-- 分隔线 -->
+              <div class="border-t border-slate-100"></div>
+              
+              <!-- 底部操作栏 -->
+              <div class="p-6 sm:p-8 bg-slate-50/50">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                  <!-- 社交分享 -->
+                  <SocialShare 
+                    title={newsItem.title} 
+                    url={pageUrl} 
+                    description={newsItem.excerpt}
+                  />
+                  
+                  <!-- 返回链接 -->
+                  <a 
+                    href="/news" 
+                    class="inline-flex items-center gap-2 text-cyan-600 font-semibold hover:text-cyan-700 transition-colors duration-200 group"
+                  >
+                    <svg class="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back to News
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 标签区域 -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <span class="text-sm font-medium text-slate-700">Related Tags:</span>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-full text-sm text-slate-600 hover:border-cyan-300 hover:text-cyan-600 transition-colors cursor-default">
+                  {categoryLabel}
+                </span>
+                <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-full text-sm text-slate-600 hover:border-cyan-300 hover:text-cyan-600 transition-colors cursor-default">
+                  Cryogenic Equipment
+                </span>
+                <span class="px-4 py-1.5 bg-white border border-slate-200 rounded-full text-sm text-slate-600 hover:border-cyan-300 hover:text-cyan-600 transition-colors cursor-default">
+                  LNG Storage
+                </span>
+              </div>
+            </div>
+          </article>
+          
+          <!-- 侧边栏 -->
+          <aside class="lg:col-span-4 space-y-6">
+            <!-- 作者卡片 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-cyan-500/25">
+                  RF
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900">{COMPANY_INFO.shortName}</h4>
+                  <p class="text-sm text-slate-500">Editorial Team</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Leading manufacturer of cryogenic equipment, providing high-quality cryogenic pressure vessels, LNG storage tanks, and industrial gas storage solutions worldwide.
+              </p>
+              <div class="flex items-center gap-3 text-xs text-slate-500">
+                <span class="flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  Hebei, China
+                </span>
+                <span>|</span>
+                <span>{COMPANY_INFO.stats.countriesServed}+ Countries</span>
+              </div>
+            </div>
+            
+            <!-- 文章目录 -->
+            {headings.length > 0 && (
+              <TableOfContents headings={headings} />
+            )}
+            
+            <!-- 快速链接 -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+              <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+                Quick Links
+              </h3>
+              <div class="space-y-2">
+                <a href="/products" class="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-cyan-600 transition-all duration-200 group">
+                  <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-cyan-50 transition-colors">
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-cyan-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <span class="font-medium">Products</span>
+                </a>
+                <a href="/about" class="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-cyan-600 transition-all duration-200 group">
+                  <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-cyan-50 transition-colors">
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-cyan-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <span class="font-medium">About Us</span>
+                </a>
+                <a href="/contact" class="flex items-center gap-3 p-3 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-cyan-600 transition-all duration-200 group">
+                  <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-cyan-50 transition-colors">
+                    <svg class="w-5 h-5 text-slate-500 group-hover:text-cyan-500 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span class="font-medium">Contact Us</span>
+                </a>
+              </div>
+            </div>
+            
+            <!-- 订阅表单 -->
+            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 relative overflow-hidden">
+              <!-- 装饰背景 -->
+              <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl"></div>
+              <div class="absolute bottom-0 left-0 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl"></div>
+              
+              <div class="relative">
+                <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-2">Newsletter</h3>
+                <p class="text-slate-400 text-sm mb-5">Get the latest industry news and technical insights</p>
+                <form class="space-y-3" action="/api/subscribe" method="POST">
+                  <input 
+                    type="email" 
+                    name="email"
+                    placeholder="Enter your email" 
+                    required
+                    class="w-full px-4 py-3 bg-white/10 border border-white/10 rounded-xl text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 transition-all"
+                  />
+                  <button 
+                    type="submit"
+                    class="w-full py-3 bg-cyan-500 text-white font-semibold rounded-xl hover:bg-cyan-400 active:scale-[0.98] transition-all duration-200 text-sm shadow-lg shadow-cyan-500/25"
+                  >
+                    Subscribe Now
+                  </button>
+                </form>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 相关文章 -->
+    <section class="py-12 lg:py-16 bg-white border-t border-slate-100">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Related Articles</h2>
+          <a href="/news" class="text-cyan-600 font-medium hover:text-cyan-700 transition-colors flex items-center gap-1 group">
+            View All
+            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+        
+        {transformedRelatedPosts.length > 0 ? (
+          <RelatedNews posts={transformedRelatedPosts} />
+        ) : (
+          <div class="text-center py-12 bg-slate-50 rounded-2xl">
+            <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-slate-900 mb-2">Explore More News</h3>
+            <p class="text-slate-600 mb-6">Discover the latest updates and insights from Runfeng Cryogenics</p>
+            <a 
+              href="/news" 
+              class="inline-flex items-center gap-2 px-6 py-3 bg-cyan-600 text-white font-semibold rounded-xl hover:bg-cyan-500 transition-colors"
+            >
+              Browse All Articles
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- CTA 行动号召区域 -->
+    <section class="py-16 lg:py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
+      <!-- 装饰背景 -->
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
+      <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl"></div>
+      
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight">
+            Need Professional Cryogenic Equipment Solutions?
+          </h2>
+          <p class="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
+            Contact our expert team for detailed product information, technical specifications, or to discuss your cryogenic storage requirements.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a 
+              href="/contact" 
+              class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cyan-500 rounded-xl font-bold text-white hover:bg-cyan-400 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Contact Us
+            </a>
+            <a 
+              href="/products" 
+              class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 border border-white/20 rounded-xl font-bold text-white hover:bg-white/20 active:scale-[0.98] transition-all duration-200 backdrop-blur-sm"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              Browse Products
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* 文章内容样式增强 */
+  .prose img {
+    transition: all 0.3s ease;
+  }
+  
+  .prose img:hover {
+    transform: scale(1.02);
+  }
+  
+  /* 滚动平滑 */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* 文本选择样式 */
+  ::selection {
+    background-color: rgb(6 182 212 / 0.3);
+    color: inherit;
+  }
+  
+  /* 打印样式 */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+  }
+</style>

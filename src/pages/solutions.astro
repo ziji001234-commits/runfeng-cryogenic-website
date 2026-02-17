@@ -1,0 +1,390 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const solutions = [
+  {
+    title: "Medical Gas Solutions",
+    description: "Providing storage, vaporization, and distribution system solutions for oxygen, nitrogen, and other medical gases for hospitals and clinics, ensuring safe and stable supply of medical gases.",
+    features: ["Medical Oxygen Systems", "Central Gas Supply Systems", "Negative Pressure Suction Systems"],
+    image: "/images/solutions/medical-gas.jpg"
+  },
+  {
+    title: "Industrial Gas Solutions",
+    description: "Providing storage, vaporization, and distribution system solutions for oxygen, nitrogen, argon, and other industrial gases for industrial enterprises, meeting various gas needs in industrial production.",
+    features: ["Industrial Gas Storage Systems", "Gas Filling Systems", "Gas Purification Systems"],
+    image: "/images/solutions/industrial-gas.jpg"
+  },
+  {
+    title: "LNG Energy Solutions",
+    description: "Providing storage, vaporization, and fueling system solutions for LNG for energy enterprises, transportation, and other fields, supporting the application and development of clean energy.",
+    features: ["LNG Storage Systems", "LNG Vaporization Systems", "LNG Fueling Stations"],
+    image: "/images/solutions/lng-energy.jpg"
+  },
+  {
+    title: "Food Freezing Solutions",
+    description: "Providing liquid nitrogen quick freezing, refrigeration, and other solutions for food processing enterprises to maintain food freshness and quality and extend shelf life.",
+    features: ["Liquid Nitrogen Quick Freezing Systems", "Food Refrigeration Systems", "Cold Chain Logistics Solutions"],
+    image: "/images/solutions/food-freezing.jpg"
+  },
+  {
+    title: "Laboratory Solutions",
+    description: "Providing storage, transportation, and usage solutions for cryogenic liquids such as liquid nitrogen and liquid helium for research institutions and university laboratories, meeting special needs of experimental research.",
+    features: ["Laboratory Cryogenic Storage Systems", "Research Gas Systems", "Cryogenic Experimental Equipment"],
+    image: "/images/solutions/laboratory.jpg"
+  },
+  {
+    title: "Custom Solutions",
+    description: "Providing customized cryogenic solutions based on customers' special needs to solve unique challenges faced by customers.",
+    features: ["Special Environment Solutions", "Special Gas Solutions", "Integrated Solutions"],
+    image: "/images/solutions/custom.jpg"
+  }
+];
+
+const faqs = [
+  {
+    question: "How to choose the right cryogenic solution?",
+    answer: "Choosing the right cryogenic solution requires considering multiple factors, including:\n1. Type and quantity of gas to be stored\n2. Site conditions and space limitations\n3. Budget and return on investment\n4. Future expansion needs\n5. Local regulations and standards\n\nOur professional team can provide you with the most suitable solution recommendations based on your specific situation."
+  },
+  {
+    question: "What is the maintenance cycle for cryogenic equipment?",
+    answer: "The maintenance cycle for cryogenic equipment depends on factors such as equipment type, usage frequency, and environmental conditions. Generally:\n\n1. Routine maintenance: Weekly or monthly, including checking pressure, liquid level, leaks, etc.\n2. Regular maintenance: Every 3-6 months, including cleaning, lubrication, calibration, etc.\n3. Annual maintenance: A comprehensive inspection and maintenance once a year\n\nWe recommend developing a detailed maintenance plan based on the specific situation of the equipment and having maintenance work performed by professionals."
+  },
+  {
+    question: "What is the service life of cryogenic equipment?",
+    answer: "The service life of cryogenic equipment depends on factors such as equipment quality, usage conditions, and maintenance level. Generally, the service life of high-quality cryogenic storage tanks can reach 15-20 years, and the service life of vaporizers and other equipment can reach 10-15 years.\n\nRegular maintenance and care can extend the service life of equipment and ensure safe and reliable operation of the equipment."
+  },
+  {
+    question: "How to ensure safe operation of cryogenic equipment?",
+    answer: "To ensure safe operation of cryogenic equipment, pay attention to the following points:\n1. Strictly follow operating procedures when using equipment\n2. Regularly perform safety inspections and maintenance\n3. Install necessary safety devices such as safety valves, pressure alarms, etc.\n4. Provide professional training for operators\n5. Develop emergency plans\n\nOur solutions include complete safety design and training services to ensure safe operation of equipment."
+  },
+  {
+    question: "What is the delivery cycle for cryogenic solutions?",
+    answer: "The delivery cycle for cryogenic solutions depends on factors such as solution complexity, equipment type, and quantity. Generally:\n1. Simple solutions: 2-4 weeks\n2. Moderately complex solutions: 4-8 weeks\n3. Complex solutions: 8-16 weeks\n\nWe will provide a detailed delivery schedule based on the customer's specific needs and ensure on-time delivery."
+  }
+];
+---
+
+<Layout 
+  title="Turnkey Cryogenic Gas Solutions | Industrial, Medical & Energy Applications"
+  description="Comprehensive cryogenic solutions for hospitals (medical oxygen), industrial gas supply, and LNG stations. From design to installation and maintenance."
+>
+  <Navbar />
+  
+  <!-- Hero Section -->
+  <section class="relative h-64 md:h-80">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/hero/factory-view1.jpg');">
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 to-slate-900/60"></div>
+    </div>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <div class="text-center text-white">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Solutions</h1>
+        <p class="text-lg opacity-90">Complete Solutions for Your Cryogenic Needs</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Overview -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Solutions</span>
+          <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2 mb-6">Our Solutions</h2>
+          <p class="text-slate-600 mb-6 leading-relaxed">
+            Runfeng Cryogenics provides full lifecycle cryogenic solutions from design, manufacturing to installation, and maintenance, meeting the specific needs of customers in different industries. Our professional team will tailor the most suitable cryogenic system solution for you based on your specific situation.
+          </p>
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">Customized Design</h3>
+                <p class="text-slate-600">Provide personalized cryogenic system design solutions based on customer needs and site conditions.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">One-Stop Service</h3>
+                <p class="text-slate-600">Provide comprehensive professional services from consultation, design to installation, commissioning, and maintenance.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[#00AEEF]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF]">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 mb-1">Technical Support</h3>
+                <p class="text-slate-600">Provide 7×24-hour technical support to ensure stable system operation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="relative z-10 rounded-lg overflow-hidden shadow-xl">
+            <img src="/images/hero/workshop.jpg" alt="Solutions" class="w-full h-auto">
+          </div>
+          <div class="absolute top-6 right-6 w-64 h-64 bg-[#00AEEF]/10 rounded-lg -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Types -->
+  <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Solution Types</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2">Our Solution Series</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {solutions.map(solution => (
+          <div class="solution-card bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all">
+            <div class="relative h-64 overflow-hidden">
+              <img src={solution.image} alt={solution.title} class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6">
+                <h3 class="text-xl font-bold text-white">{solution.title}</h3>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-slate-600 mb-4">
+                {solution.description}
+              </p>
+              <ul class="space-y-2 mb-6">
+                {solution.features.map(feature => (
+                  <li class="flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#00AEEF]">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    <span class="text-slate-600">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              <button class="w-full bg-[#003366] text-white py-3 rounded-lg hover:bg-[#004488] transition-colors flex items-center justify-center gap-2">
+                Learn More
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Process -->
+  <section class="py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00AEEF] font-bold tracking-wider uppercase">Solution Process</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2">Our Solution Process</h2>
+      </div>
+      
+      <div class="relative">
+        <div class="hidden md:block absolute top-1/2 left-0 w-full h-[2px] border-t-2 border-dashed border-slate-200 -translate-y-1/2 z-0"></div>
+        
+        <div class="space-y-12 md:space-y-0">
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Needs Analysis</h3>
+                <p class="text-slate-600">
+                  Our professional team communicates deeply with customers to understand their specific needs, site conditions, budget, and other factors, providing a foundation for subsequent solution design.
+                </p>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">1</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12"></div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12"></div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">2</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Solution Design</h3>
+                <p class="text-slate-600">
+                  Based on the needs analysis results, our engineering team designs detailed solutions, including equipment selection, system layout, process flow, etc., and provides detailed technical solution documents.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Solution Confirmation</h3>
+                <p class="text-slate-600">
+                  Communicate the solution design with customers, make necessary adjustments based on customer feedback, and finally confirm the solution.
+                </p>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">3</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12"></div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12"></div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">4</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Equipment Manufacturing</h3>
+                <p class="text-slate-600">
+                  Based on the confirmed solution, our factory begins manufacturing the required cryogenic equipment, ensuring that the quality and performance of the equipment meet customer requirements.
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Installation & Commissioning</h3>
+                <p class="text-slate-600">
+                  Our professional installation team is responsible for on-site installation and commissioning of equipment to ensure the system can operate normally.
+                </p>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">5</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12"></div>
+          </div>
+          
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12"></div>
+            <div class="hidden md:flex items-center justify-center w-16 h-16 bg-[#00AEEF] rounded-full z-10">
+              <span class="text-white font-bold text-xl">6</span>
+            </div>
+            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+              <div class="bg-white p-8 rounded-xl shadow-sm">
+                <h3 class="text-2xl font-bold text-[#003366] mb-4">Operation & Maintenance</h3>
+                <p class="text-slate-600">
+                  After the system is put into operation, we provide regular maintenance, technical support, and other services to ensure long-term stable operation of the system.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="py-20 bg-slate-50">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#00AEEF] font-bold tracking-wider uppercase">FAQ</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#003366] mt-2">Frequently Asked Questions</h2>
+      </div>
+      
+      <div class="max-w-3xl mx-auto">
+        {faqs.map((faq, index) => (
+          <div class="accordion-item bg-white rounded-xl shadow-sm mb-4">
+            <div class="accordion-header p-6 cursor-pointer flex justify-between items-center" data-index={index}>
+              <h3 class="font-bold text-slate-800">{faq.question}</h3>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#00AEEF] transition-transform accordion-icon">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </div>
+            <div class="accordion-content">
+              <div class="p-6 pt-0 border-t border-slate-200">
+                <p class="text-slate-600 whitespace-pre-line">
+                  {faq.answer}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-[#003366]">
+    <div class="container mx-auto px-6">
+      <div class="text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-bold mb-6">Need a Custom Solution?</h2>
+        <p class="text-white/80 mb-8 max-w-2xl mx-auto">
+          Whatever your needs are, we can provide you with the most suitable cryogenic solution. Contact our professional team for detailed solution recommendations.
+        </p>
+        <a href="/contact" class="inline-block bg-[#00AEEF] text-white px-8 py-4 rounded-lg hover:bg-[#0090D0] transition-colors font-bold text-lg">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<script>
+  function toggleAccordion(header: HTMLElement) {
+    const item = header.parentElement as HTMLElement;
+    const content = item.querySelector('.accordion-content') as HTMLElement;
+    const icon = header.querySelector('.accordion-icon') as HTMLElement;
+    
+    document.querySelectorAll('.accordion-item').forEach(accordionItem => {
+      if (accordionItem !== item) {
+        accordionItem.classList.remove('active');
+        const otherContent = accordionItem.querySelector('.accordion-content') as HTMLElement;
+        const otherIcon = accordionItem.querySelector('.accordion-icon') as HTMLElement;
+        if (otherContent) {
+          otherContent.style.maxHeight = '0';
+        }
+        if (otherIcon) {
+          otherIcon.style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+    
+    item.classList.toggle('active');
+    if (item.classList.contains('active')) {
+      content.style.maxHeight = content.scrollHeight + 'px';
+      icon.style.transform = 'rotate(180deg)';
+    } else {
+      content.style.maxHeight = '0';
+      icon.style.transform = 'rotate(0deg)';
+    }
+  }
+
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => toggleAccordion(header as HTMLElement));
+  });
+</script>
+
+<style>
+  .solution-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+</style>

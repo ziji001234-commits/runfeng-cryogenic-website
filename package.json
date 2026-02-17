@@ -1,0 +1,45 @@
+{
+  "name": "astro-frontend",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx,.astro",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,astro,css,md,json}\"",
+    "check": "npm run lint && npm run format",
+    "prepare": "husky",
+    "deploy": "scp -r dist/* root@45.114.124.25:/var/www/runfeng/app/",
+    "deploy:quick": "scp dist/index.html root@45.114.124.25:/var/www/runfeng/app/ && scp dist/products/index.html root@45.114.124.25:/var/www/runfeng/app/products/",
+    "deploy:smart": "node scripts/deploy.mjs",
+    "deploy:quick": "powershell -File deploy-quick.ps1"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.0",
+    "astro": "^5.17.1",
+    "astro-seo": "^1.1.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.563.0",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/tailwind": "^6.0.2",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "autoprefixer": "^10.4.24",
+    "eslint": "^9.39.2",
+    "eslint-plugin-astro": "^1.5.0",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "husky": "^9.1.7",
+    "postcss": "^8.5.6",
+    "prettier": "^3.8.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "tailwindcss": "^3.0.24"
+  }
+}

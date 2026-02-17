@@ -1,0 +1,11 @@
+---
+interface Props {
+  images: string[];
+}
+
+const { images } = Astro.props;
+---
+
+{images.map(image => (
+  <link rel="preload" href={image} as="image" />
+))}

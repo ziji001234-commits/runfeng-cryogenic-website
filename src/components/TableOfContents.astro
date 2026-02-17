@@ -1,0 +1,97 @@
+---
+/**
+ * TableOfContents - 文章目录组件
+ * 自动从文章内容中提取标题生成目录，支持平滑滚动定位
+ */
+
+interface Heading {
+  id: string;
+  text: string;
+  level: number;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+---
+
+{headings.length > 0 && (
+  <nav class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 sticky top-24" aria-label="文章目录">
+    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
+      <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+      </svg>
+      目录
+    </h3>
+    <ul class="space-y-1">
+      {headings.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.id}`}
+            class={`block py-2 px-3 text-sm text-slate-600 hover:text-cyan-600 hover:bg-cyan-50 rounded-lg transition-all duration-200 border-l-2 border-transparent hover:border-cyan-500 ${
+              heading.level === 2 ? 'font-medium' : 'pl-6 text-slate-500'
+            }`}
+            data-heading-id={heading.id}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script>
+  // 平滑滚动到目标标题
+  document.querySelectorAll('[data-heading-id]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const headingId = (link as HTMLAnchorElement).getAttribute('data-heading-id');
+      const target = document.getElementById(headingId || '');
+      
+      if (target) {
+        const offset = 100; // 顶部偏移量
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+        
+        // 更新 URL hash
+        history.pushState(null, '', `#${headingId}`);
+      }
+    });
+  });
+
+  // 高亮当前阅读位置
+  const observerOptions = {
+    root: null,
+    rootMargin: '-20% 0px -80% 0px',
+    threshold: 0
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const id = entry.target.getAttribute('id');
+      const link = document.querySelector(`[data-heading-id="${id}"]`);
+      
+      if (entry.isIntersecting) {
+        document.querySelectorAll('[data-heading-id]').forEach((l) => {
+          l.classList.remove('text-cyan-600', 'bg-cyan-50', 'border-cyan-500');
+          l.classList.add('text-slate-600', 'border-transparent');
+        });
+        
+        link?.classList.remove('text-slate-600', 'border-transparent');
+        link?.classList.add('text-cyan-600', 'bg-cyan-50', 'border-cyan-500');
+      }
+    });
+  }, observerOptions);
+
+  // 观察所有标题
+  document.querySelectorAll('article h2[id], article h3[id]').forEach((heading) => {
+    observer.observe(heading);
+  });
+</script>

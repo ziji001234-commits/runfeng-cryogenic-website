@@ -1,0 +1,115 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import HeroSection from "../components/sections/HeroSection.astro";
+import ProductsSection from "../components/sections/ProductsSection.tsx";
+import FactorySection from "../components/sections/FactorySection.tsx";
+import IndustriesSection from "../components/sections/IndustriesSection.astro";
+import NewsSection from "../components/sections/NewsSection.astro";
+import GlobalReachSection from "../components/sections/GlobalReachSection.astro";
+import PartnerLogoSection from "../components/sections/PartnerLogoSection.astro";
+import FactoryStatsSection from "../components/sections/FactoryStatsSection.tsx";
+import OneStopSolutionsSection from "../components/sections/OneStopSolutionsSection.tsx";
+import CertificatesSection from "../components/sections/CertificatesSection.tsx";
+import AerospacePartnersSection from "../components/sections/AerospacePartnersSection.tsx";
+import ProjectRealitySection from "../components/sections/ProjectRealitySection.tsx";
+import TechnicalResourcesSection from "../components/sections/TechnicalResourcesSection.tsx";
+import ImagePreload from "../components/ImagePreload.astro";
+import StructuredData from "../components/StructuredData.astro";
+import {
+	getPosts,
+	transformWordPressPost,
+	getPartners,
+	transformWordPressPartner,
+	getCertificates,
+	transformWordPressCertificate,
+	getProjectRealities,
+	transformWordPressProjectReality,
+	getTechnicalResources,
+	transformWordPressTechnicalResource,
+	getFactoryInfo,
+	transformWordPressFactoryInfo,
+	getFactoryStats,
+	transformWordPressFactoryStat,
+	getServiceSteps,
+	transformWordPressServiceStep,
+	getProducts,
+	transformWordPressProduct
+} from "../lib/wordpress";
+
+const posts = await getPosts();
+const latestNews = posts.slice(0, 4).map(transformWordPressPost).map(post => ({
+	id: post.id,
+	title: post.title,
+	excerpt: post.excerpt,
+	date: post.date,
+	image: post.image,
+	category: post.category,
+	link: `/news/${post.id}`
+}));
+
+const wpPartners = await getPartners();
+const partners = wpPartners.map(p => transformWordPressPartner(p));
+const aerospacePartners = partners.filter(p => p.isAerospaceFeatured || p.industry.toLowerCase().includes('aerospace'));
+
+const wpCertificates = await getCertificates();
+const certificates = wpCertificates.map(transformWordPressCertificate);
+
+const wpProjectRealities = await getProjectRealities();
+const projectRealities = wpProjectRealities.map(transformWordPressProjectReality).sort((a, b) => a.displayOrder - b.displayOrder);
+
+const wpTechnicalResources = await getTechnicalResources();
+const technicalResources = wpTechnicalResources.map(transformWordPressTechnicalResource).sort((a, b) => a.displayOrder - b.displayOrder);
+
+const wpFactoryInfo = await getFactoryInfo();
+const factoryInfo = wpFactoryInfo ? transformWordPressFactoryInfo(wpFactoryInfo) : null;
+
+const wpFactoryStats = await getFactoryStats();
+const factoryStats = wpFactoryStats.map(transformWordPressFactoryStat).sort((a, b) => a.displayOrder - b.displayOrder);
+
+const wpServiceSteps = await getServiceSteps();
+const serviceSteps = wpServiceSteps.map(transformWordPressServiceStep).sort((a, b) => a.displayOrder - b.displayOrder);
+
+const wpProducts = await getProducts();
+const allProducts = wpProducts.map(transformWordPressProduct);
+
+const homepageProducts = allProducts.map(p => ({
+	id: p.id,
+	name: p.name,
+	category: p.category,
+	model: p.model,
+	image: p.image,
+	capacity: p.model
+}));
+
+const criticalImages = [
+	'/images/hero/factory-view1.jpg',
+	'/images/products/cylinder.jpg',
+	...latestNews.slice(0, 2).map(post => post.image),
+	...aerospacePartners.slice(0, 2).map(partner => partner.image)
+].filter(Boolean);
+---
+
+<MainLayout
+	title="Cryogenic Storage Tank Manufacturer | LOX LIN LAr LCO2 LNG Tanks | Runfeng Cryogenic"
+	description="Runfeng Cryogenic - 20+ years manufacturer of cryogenic storage tanks, dewar cylinders & microbulk systems. ASME/GB/CE certified. Export to 50+ countries. Get a quote today!"
+	keywords="cryogenic storage tank, LOX tank, LIN tank, LAr tank, LCO2 tank, LNG tank, dewar cylinder, microbulk, cryogenic vessel, pressure vessel manufacturer, ASME tank, China cryogenic tank"
+>
+	<slot slot="head">
+		<ImagePreload images={criticalImages} />
+		<StructuredData type="Organization" data={{}} />
+		<StructuredData type="LocalBusiness" data={{}} />
+	</slot>
+	<HeroSection />
+	<AerospacePartnersSection client:visible partners={aerospacePartners} />
+	<ProjectRealitySection client:visible />
+	<ProductsSection client:visible products={homepageProducts} />
+	<FactorySection client:visible factoryInfo={factoryInfo} />
+	<FactoryStatsSection client:visible />
+	<IndustriesSection />
+	<OneStopSolutionsSection client:visible />
+	<NewsSection initialNews={latestNews} />
+	<CertificatesSection client:visible certificates={certificates} />
+	<GlobalReachSection />
+	<TechnicalResourcesSection client:visible technicalResources={technicalResources} />
+	<PartnerLogoSection />
+</MainLayout>

@@ -1,0 +1,700 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { COMPANY_INFO } from '../config/company-info';
+import {
+	getPartners,
+	transformWordPressPartner
+} from '../lib/wordpress';
+import SuccessStoriesSection from '../components/sections/SuccessStoriesSection';
+
+const wpPartners = await getPartners();
+const partners = wpPartners.map(p => transformWordPressPartner(p));
+
+const processSteps = [
+  {
+    title: "Raw Material Analysis",
+    description: "We select only high-quality stainless steel and aluminum alloys, conducting rigorous chemical composition and mechanical property tests to ensure material compliance with international standards.",
+    image: "/images/process/step1-material.jpg",
+    icon: "microscope"
+  },
+  {
+    title: "Precision Cutting",
+    description: "Using advanced CNC cutting machines, we achieve precise material cutting with tolerances as low as ±0.1mm, ensuring perfect fit for subsequent welding processes.",
+    image: "/images/process/step2-cutting.jpg",
+    icon: "scissors"
+  },
+  {
+    title: "Automated Welding",
+    description: "Our robotic welding systems ensure consistent, high-quality welds that meet ASME and EN standards, with real-time monitoring of welding parameters for optimal results.",
+    image: "/images/process/step3-welding.jpg",
+    icon: "zap"
+  },
+  {
+    title: "High-Vacuum Pumping",
+    description: "We utilize specialized vacuum pumping equipment to achieve ultra-high vacuum levels in our cryogenic vessels, ensuring superior thermal insulation performance.",
+    image: "/images/process/step4-vacuum.jpg",
+    icon: "wind"
+  },
+  {
+    title: "NDT & Leak Detection",
+    description: "Every vessel undergoes comprehensive non-destructive testing, including ultrasonic inspection, radiographic testing, and helium leak detection to ensure absolute integrity.",
+    image: "/images/process/step5-testing.jpg",
+    icon: "search"
+  },
+  {
+    title: "Final Assembly & Packaging",
+    description: "Our experienced technicians perform final assembly, installation of safety devices, and thorough functional testing before professional packaging for safe transportation.",
+    image: "/images/process/step6-packaging.jpg",
+    icon: "package"
+  }
+];
+
+const certifications = [
+  { name: "ISO 9001:2015", description: "Quality Management System", image: "/images/certificates/ISO9001.jpg" },
+  { name: "ASME U Stamp", description: "Pressure Vessel Certification", image: "/images/certificates/ASME1.jpg" },
+  { name: "CE Marking", description: "European Conformity", image: "/images/certificates/CE欧盟认证2.png" },
+  { name: "EAC Certification", description: "Eurasian Customs Union", image: "/images/certificates/EAC.jpg" },
+];
+
+const stats = [
+  { value: "50,000", suffix: "m²", label: "Workshop Area", description: "State-of-the-art manufacturing facility" },
+  { value: "5,000", suffix: "+", label: "Annual Capacity", description: "Tanks produced per year" },
+  { value: "200", suffix: "+", label: "Skilled Workers", description: "Experienced technical team" },
+  { value: "25", suffix: "+", label: "Patents", description: "Innovative technologies" },
+  { value: "50", suffix: "+", label: "Countries", description: "Global customer base" },
+  { value: "20", suffix: "Years", label: "Experience", description: "Since 2005" },
+];
+
+const equipment = [
+  { name: "CNC Plasma Cutting Machine", spec: "±0.1mm Precision", icon: "target" },
+  { name: "Robotic Welding System", spec: "ASME Standard", icon: "cpu" },
+  { name: "Vacuum Pumping Station", spec: "10⁻⁶ Pa Level", icon: "wind" },
+  { name: "X-Ray Testing Equipment", spec: "100% Inspection", icon: "radio" },
+  { name: "Heat Treatment Furnace", spec: "1200°C Max", icon: "flame" },
+  { name: "Hydraulic Testing System", spec: "2.5x Design Pressure", icon: "droplet" },
+];
+---
+
+<Layout 
+  title="Cryogenic Pressure Vessel Manufacturing Plant | ASME & ISO Certified Factory"
+  description="Take a virtual tour of Runfeng's 50,000m² advanced manufacturing base. Featuring automated welding, CNC cutting, and rigorous NDT testing for cryogenic vessels."
+>
+  <Navbar />
+  
+  <main class="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+    <!-- Hero Section with Video Background -->
+    <section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+      <!-- Video Background -->
+      <div class="absolute inset-0 z-0">
+        <video 
+          autoplay 
+          muted 
+          loop 
+          playsinline
+          class="w-full h-full object-cover"
+          poster="/images/hero/factory-view.jpg"
+        >
+          <source src="/videos/factory.mp4" type="video/mp4" />
+        </video>
+        <!-- Gradient Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/70 via-slate-900/50 to-slate-900/90"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-transparent to-slate-900/80"></div>
+      </div>
+      
+      <!-- Animated Particles -->
+      <div class="absolute inset-0 z-10 opacity-30">
+        <div class="particles"></div>
+      </div>
+      
+      <!-- Content -->
+      <div class="relative z-20 container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-3 px-6 py-3 bg-white/10 backdrop-blur-xl rounded-full border border-white/20 mb-8 animate-fade-in-up">
+          <span class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+            <span class="text-emerald-400 text-sm font-semibold">ISO 9001 & ASME Certified</span>
+          </span>
+          <span class="w-px h-4 bg-white/30"></span>
+          <span class="text-white/80 text-sm">Established 2005</span>
+        </div>
+        
+        <!-- Main Title -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight animate-fade-in-up animation-delay-100">
+          World-Class<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-400">
+            Cryogenic Manufacturing
+          </span>
+        </h1>
+        
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 font-light animate-fade-in-up animation-delay-200">
+          50,000m² Intelligent Workshop | Annual Capacity 5,000+ Sets<br>
+          <span class="text-cyan-400">Trusted by Global Leaders in Cryogenic Industry</span>
+        </p>
+        
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up animation-delay-300">
+          <button 
+            id="play-video-btn"
+            class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-cyan-500 text-white font-semibold rounded-xl hover:bg-cyan-400 transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
+          >
+            <svg class="w-6 h-6 transition-transform group-hover:scale-110" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            Virtual Factory Tour
+          </button>
+          <a 
+            href="/contact" 
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-xl text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105"
+          >
+            Schedule a Visit
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+          <div class="w-8 h-12 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+            <div class="w-1.5 h-3 bg-white/60 rounded-full animate-scroll-down"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section with Counter Animation -->
+    <section class="relative py-20 bg-gradient-to-b from-slate-900 to-slate-800 overflow-hidden">
+      <!-- Background Pattern -->
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.03\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-50"></div>
+      
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8">
+          {stats.map((stat, index) => (
+            <div class="text-center group" style={`animation-delay: ${index * 100}ms`}>
+              <div class="relative inline-block mb-3">
+                <div class="absolute inset-0 bg-cyan-500/20 rounded-full blur-xl group-hover:bg-cyan-500/30 transition-colors"></div>
+                <div class="relative bg-slate-800/50 backdrop-blur-sm rounded-2xl p-4 border border-slate-700/50 group-hover:border-cyan-500/50 transition-all duration-300 group-hover:scale-105">
+                  <span class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white counter" data-target={stat.value}>
+                    0
+                  </span>
+                  <span class="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-400">{stat.suffix}</span>
+                </div>
+              </div>
+              <h3 class="text-sm sm:text-base font-semibold text-white mb-1">{stat.label}</h3>
+              <p class="text-xs text-slate-400 hidden sm:block">{stat.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufacturing Process Section -->
+    <section class="py-20 lg:py-28 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-50 text-cyan-700 rounded-full text-sm font-semibold mb-6">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Manufacturing Excellence
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+            Precision Process Control
+          </h2>
+          <p class="text-lg text-slate-600 leading-relaxed">
+            From raw material to final delivery, we implement strict quality control standards at every step. 
+            Our automated production line ensures consistent quality and precision.
+          </p>
+        </div>
+        
+        <!-- Process Timeline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <!-- Process Steps Navigation -->
+          <div class="lg:col-span-4">
+            <div class="sticky top-24 space-y-3">
+              {processSteps.map((step, index) => (
+                <button 
+                  class="process-nav-btn w-full text-left p-4 rounded-xl transition-all duration-300 border-2 group"
+                  data-index={index}
+                  class:list={[{ 'active': index === 0 }]}
+                >
+                  <div class="flex items-center gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 step-icon-bg">
+                      <span class="text-lg font-bold step-number">0{index + 1}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <h4 class="font-semibold text-slate-900 group-hover:text-cyan-600 transition-colors truncate step-title">
+                        {step.title}
+                      </h4>
+                      <p class="text-sm text-slate-500 hidden sm:block">Click to view details</p>
+                    </div>
+                    <svg class="w-5 h-5 text-slate-400 group-hover:text-cyan-500 transition-all duration-300 transform group-hover:translate-x-1 step-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+          
+          <!-- Process Content Display -->
+          <div class="lg:col-span-8">
+            <div class="relative">
+              {processSteps.map((step, index) => (
+                <div 
+                  class="process-content transition-all duration-500"
+                  data-index={index}
+                  class:list={[{ 'opacity-100 translate-x-0': index === 0, 'opacity-0 translate-x-8 absolute inset-0': index !== 0 }]}
+                >
+                  <div class="bg-slate-50 rounded-3xl overflow-hidden shadow-xl border border-slate-100">
+                    <!-- Image -->
+                    <div class="relative h-64 sm:h-80 lg:h-96 overflow-hidden">
+                      <img 
+                        src={step.image} 
+                        alt={step.title}
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/800x600/1e293b/ffffff?text=Process+Step'"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                      
+                      <!-- Step Badge -->
+                      <div class="absolute top-6 left-6 flex items-center gap-2 px-4 py-2 bg-cyan-500 text-white rounded-full text-sm font-bold shadow-lg">
+                        <span class="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                        Step {index + 1}
+                      </div>
+                      
+                      <!-- Content Overlay -->
+                      <div class="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">{step.title}</h3>
+                        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">{step.description}</p>
+                      </div>
+                    </div>
+                    
+                    <!-- Key Points -->
+                    <div class="p-6 sm:p-8 bg-white">
+                      <h4 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Key Highlights</h4>
+                      <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                          <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                          </div>
+                          <span class="text-sm font-medium text-slate-700">Quality Verified</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl">
+                          <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                          </div>
+                          <span class="text-sm font-medium text-slate-700">ISO Compliant</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section class="py-20 lg:py-28 bg-gradient-to-b from-slate-100 to-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-sm font-semibold mb-6">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Advanced Equipment
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+            State-of-the-Art Machinery
+          </h2>
+          <p class="text-lg text-slate-600">
+            Our production line features the latest manufacturing technology, ensuring precision and efficiency at every stage.
+          </p>
+        </div>
+        
+        <!-- Equipment Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {equipment.map((item, index) => (
+            <div 
+              class="group relative bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              style={`animation-delay: ${index * 50}ms`}
+            >
+              <div class="flex items-start gap-4">
+                <div class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-110 transition-transform duration-300">
+                  <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-lg font-bold text-slate-900 mb-1 group-hover:text-cyan-600 transition-colors">{item.name}</h3>
+                  <p class="text-sm text-slate-500">{item.spec}</p>
+                </div>
+              </div>
+              
+              <!-- Hover Indicator -->
+              <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-teal-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Stories Section - React Component -->
+    <SuccessStoriesSection client:load partners={partners} />
+
+    <!-- Certifications Section -->
+    <section class="py-20 lg:py-28 bg-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-semibold mb-6">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            Quality Assurance
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+            International Certifications
+          </h2>
+          <p class="text-lg text-slate-600">
+            Our manufacturing processes and products meet the highest international standards, ensuring quality and reliability.
+          </p>
+        </div>
+        
+        {certifications.length > 0 ? (
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            {certifications.map((cert, index) => (
+              <div 
+                class="group relative bg-slate-50 rounded-2xl p-6 border border-slate-100 hover:border-cyan-200 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                style={`animation-delay: ${index * 100}ms`}
+              >
+                <div class="aspect-square bg-white rounded-xl p-4 mb-4 flex items-center justify-center overflow-hidden">
+                  <img 
+                    src={cert.image} 
+                    alt={cert.name}
+                    class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    onerror="this.src='https://placehold.co/200x200/f1f5f9/64748b?text=Certificate'"
+                  />
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 text-center mb-1">{cert.name}</h3>
+                <p class="text-sm text-slate-500 text-center">{cert.description}</p>
+                
+                <!-- Verified Badge -->
+                <div class="absolute top-3 right-3 w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-12">
+            <p class="text-slate-500 text-lg">暂无认证数据，请在 WordPress 后台添加 Certificates。</p>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-slate-900/95 backdrop-blur-sm" id="modal-backdrop"></div>
+      <div class="relative h-full flex items-center justify-center p-4">
+        <div class="relative w-full max-w-5xl aspect-video bg-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          <button id="close-modal" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+          <video 
+            id="modal-video"
+            class="w-full h-full object-cover"
+            controls
+            poster="/images/hero/factory-view.jpg"
+          >
+            <source src="/videos/factory.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="relative py-24 lg:py-32 overflow-hidden">
+      <!-- Background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-cyan-900 to-slate-900"></div>
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+      
+      <!-- Decorative Elements -->
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
+      
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight">
+            Ready to Partner with Us?
+          </h2>
+          <p class="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+            Our engineering team is ready to provide you with customized cryogenic solutions. 
+            Let's discuss your project requirements today.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="/contact" 
+              class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-cyan-500 text-white font-semibold rounded-xl hover:bg-cyan-400 transition-all duration-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Request a Quote
+              <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a 
+              href="/products" 
+              class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-xl text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+              </svg>
+              Browse Products
+            </a>
+          </div>
+          
+          <!-- Trust Indicators -->
+          <div class="mt-12 pt-8 border-t border-white/10">
+            <p class="text-slate-400 text-sm mb-4">Trusted by leading companies worldwide</p>
+            <div class="flex flex-wrap justify-center gap-8 opacity-60">
+              <span class="text-white font-semibold">Air Liquide</span>
+              <span class="text-white font-semibold">Linde</span>
+              <span class="text-white font-semibold">Messer</span>
+              <span class="text-white font-semibold">Air Products</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script define:vars={{ processSteps }}>
+  // Counter Animation
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = parseInt(counter.getAttribute('data-target'));
+          const duration = 2000;
+          const step = target / (duration / 16);
+          let current = 0;
+          
+          const updateCounter = () => {
+            current += step;
+            if (current < target) {
+              counter.textContent = Math.floor(current).toLocaleString();
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target.toLocaleString();
+            }
+          };
+          
+          updateCounter();
+          observer.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    counters.forEach(counter => observer.observe(counter));
+  }
+  
+  // Process Navigation
+  function initProcessNavigation() {
+    const navBtns = document.querySelectorAll('.process-nav-btn');
+    const contents = document.querySelectorAll('.process-content');
+    
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const index = parseInt(btn.getAttribute('data-index'));
+        
+        // Update navigation buttons
+        navBtns.forEach(b => {
+          b.classList.remove('active', 'bg-cyan-50', 'border-cyan-500');
+          b.classList.add('bg-white', 'border-slate-200');
+          const icon = b.querySelector('.step-icon-bg');
+          icon.classList.remove('bg-cyan-500');
+          icon.classList.add('bg-slate-100');
+          const number = b.querySelector('.step-number');
+          number.classList.remove('text-white');
+          number.classList.add('text-slate-600');
+        });
+        
+        btn.classList.add('active', 'bg-cyan-50', 'border-cyan-500');
+        btn.classList.remove('bg-white', 'border-slate-200');
+        const activeIcon = btn.querySelector('.step-icon-bg');
+        activeIcon.classList.add('bg-cyan-500');
+        activeIcon.classList.remove('bg-slate-100');
+        const activeNumber = btn.querySelector('.step-number');
+        activeNumber.classList.add('text-white');
+        activeNumber.classList.remove('text-slate-600');
+        
+        // Update content
+        contents.forEach(content => {
+          const contentIndex = parseInt(content.getAttribute('data-index'));
+          if (contentIndex === index) {
+            content.classList.remove('opacity-0', 'translate-x-8', 'absolute', 'inset-0');
+            content.classList.add('opacity-100', 'translate-x-0', 'relative');
+          } else {
+            content.classList.add('opacity-0', 'translate-x-8', 'absolute', 'inset-0');
+            content.classList.remove('opacity-100', 'translate-x-0', 'relative');
+          }
+        });
+      });
+    });
+    
+    // Initialize first button as active
+    const firstBtn = navBtns[0];
+    if (firstBtn) {
+      firstBtn.classList.add('bg-cyan-50', 'border-cyan-500');
+      firstBtn.classList.remove('bg-white', 'border-slate-200');
+      const icon = firstBtn.querySelector('.step-icon-bg');
+      icon.classList.add('bg-cyan-500');
+      icon.classList.remove('bg-slate-100');
+      const number = firstBtn.querySelector('.step-number');
+      number.classList.add('text-white');
+      number.classList.remove('text-slate-600');
+    }
+  }
+  
+  // Video Modal
+  function initVideoModal() {
+    const modal = document.getElementById('video-modal');
+    const backdrop = document.getElementById('modal-backdrop');
+    const closeBtn = document.getElementById('close-modal');
+    const playBtn = document.getElementById('play-video-btn');
+    const video = document.getElementById('modal-video');
+    
+    if (playBtn && modal) {
+      playBtn.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (video) video.play();
+      });
+    }
+    
+    const closeModal = () => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    };
+    
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  }
+  
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    animateCounters();
+    initProcessNavigation();
+    initVideoModal();
+  });
+</script>
+
+<style>
+  /* Animations */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scroll-down {
+    0%, 100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(8px);
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out forwards;
+  }
+  
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animate-scroll-down {
+    animation: scroll-down 1.5s ease-in-out infinite;
+  }
+  
+  /* Process Navigation Styles */
+  .process-nav-btn {
+    background: white;
+    border-color: #e2e8f0;
+  }
+  
+  .process-nav-btn.active {
+    background: rgb(236 254 255);
+    border-color: #06b6d4;
+  }
+  
+  .process-nav-btn:hover:not(.active) {
+    border-color: #06b6d4;
+    background: rgb(248 250 252);
+  }
+  
+  /* Smooth Scroll */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Text Selection */
+  ::selection {
+    background-color: rgb(6 182 212 / 0.3);
+    color: inherit;
+  }
+</style>

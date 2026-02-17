@@ -1,0 +1,28 @@
+# Robots.txt for Runfeng Cryogenic
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: http://huaxiascm.com/sitemap-index.xml
+
+# Disallow admin and private areas
+Disallow: /wp-admin/
+Disallow: /wp-login.php
+Disallow: /wp-register.php
+Disallow: /wp-content/plugins/
+Disallow: /wp-content/cache/
+
+# Allow search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Crawl delay for polite crawling
+Crawl-delay: 10

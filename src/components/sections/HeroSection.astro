@@ -1,0 +1,140 @@
+---
+interface SlideProps {
+  title: string;
+  subtitle: string;
+  backgroundImage: string;
+}
+
+const { 
+  title = 'Global Leading Cryogenic Storage Solutions',
+  subtitle = 'Engineered for extreme performance and reliability.',
+  backgroundImage = '/images/hero/factory-view1.jpg',
+} = Astro.props;
+---
+
+<section class="relative min-h-screen w-full overflow-hidden">
+  <!-- 动态网格背景 -->
+  <div class="absolute inset-0 grid-bg opacity-50"></div>
+  
+  <!-- 径向渐变光晕 -->
+  <div class="absolute inset-0 radial-gradient"></div>
+  
+  <!-- 背景图片 -->
+  <div class="absolute inset-0">
+    <img 
+      src={backgroundImage} 
+      alt="Runfeng Cryogenic factory - manufacturing cryogenic storage tanks and pressure vessels in China"
+      class="w-full h-full object-cover opacity-40"
+      loading="eager"
+    />
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-950/90 to-slate-900/80"></div>
+  </div>
+
+  <!-- 动态光效装饰 -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[128px] animate-pulse"></div>
+  <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
+  <div class="absolute top-1/2 right-1/3 w-64 h-64 bg-emerald-500/5 rounded-full blur-[80px] animate-pulse" style="animation-delay: 2s;"></div>
+
+  <!-- 主内容区 -->
+  <div class="relative z-10 min-h-screen flex items-center">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="max-w-4xl">
+        <!-- 标签 -->
+        <div class="inline-flex items-center gap-2 mb-8 animate-fade-in">
+          <span class="tag">
+            <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse mr-2"></span>
+            ASME U-Stamp Certified
+          </span>
+          <span class="tag">
+            ISO 9001:2015
+          </span>
+        </div>
+
+        <!-- 主标题 -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-in-down">
+          <span class="block">Cryogenic Storage Tank</span>
+          <span class="block gradient-text">Manufacturer</span>
+        </h1>
+
+        <!-- 副标题 -->
+        <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl leading-relaxed animate-fade-in delay-200">
+          {subtitle}
+          <span class="text-cyan-400">LOX, LIN, LAr, LCO2, LNG cryogenic storage tanks</span>, 
+          dewar cylinders, and microbulk systems for industrial gas and medical oxygen applications worldwide.
+        </p>
+
+        <!-- CTA 按钮组 -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-16 animate-fade-in delay-300">
+          <a href="/products" class="btn-primary group">
+            <span>Explore Products</span>
+            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+          <a href="/contact" class="btn-secondary group">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+            </svg>
+            <span>Get a Quote</span>
+          </a>
+        </div>
+
+        <!-- 快速数据展示 -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 animate-fade-in delay-400">
+          <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-all duration-300">
+            <div class="text-3xl md:text-4xl font-bold text-white mb-1">20+</div>
+            <div class="text-sm text-slate-400">Years Experience</div>
+          </div>
+          <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-all duration-300">
+            <div class="text-3xl md:text-4xl font-bold text-white mb-1">50+</div>
+            <div class="text-sm text-slate-400">Countries Served</div>
+          </div>
+          <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-all duration-300">
+            <div class="text-3xl md:text-4xl font-bold text-white mb-1">5000+</div>
+            <div class="text-sm text-slate-400">Projects Delivered</div>
+          </div>
+          <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-all duration-300">
+            <div class="text-3xl md:text-4xl font-bold text-white mb-1">0</div>
+            <div class="text-sm text-slate-400">Safety Incidents</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 滚动指示器 -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+    <a href="#products" class="flex flex-col items-center text-slate-400 hover:text-cyan-400 transition-colors">
+      <span class="text-xs uppercase tracking-widest mb-2">Scroll</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- 底部分隔线 -->
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+</section>
+
+<style>
+  /* 打字机效果 */
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  
+  /* 光标闪烁 */
+  @keyframes cursor-blink {
+    0%, 50% { border-color: #06B6D4; }
+    51%, 100% { border-color: transparent; }
+  }
+  
+  .typing-effect {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #06B6D4;
+    animation: 
+      typing 3s steps(40, end) forwards,
+      cursor-blink 0.8s step-end infinite;
+  }
+</style>

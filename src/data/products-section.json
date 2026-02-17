@@ -1,0 +1,60 @@
+{
+  "title": "Our Core Products",
+  "description": "High-Performance Cryogenic Equipment & Solutions",
+  "products": [
+    {
+      "id": "tanks",
+      "name": "Cryogenic Storage Tanks",
+      "description": "High-vacuum powder insulation storage tanks designed for LOX, LIN, LAr, and LNG. Available in vertical and horizontal configurations with ASME/GB standards.",
+      "image": "/images/products/storage-tank.jpg",
+      "link": "/products/tanks",
+      "variants": [
+        {
+          "name": "Vertical Type",
+          "specs": ["5m³", "10m³", "15m³", "20m³", "30m³", "50m³", "100m³", "150m³"],
+          "image": "/images/products/storage-tank.jpg"
+        },
+        {
+          "name": "Horizontal Type",
+          "specs": ["5m³", "10m³", "20m³", "30m³", "50m³", "60m³", "100m³", "150m³"],
+          "image": "/images/products/storage-tank.jpg"
+        }
+      ]
+    },
+    {
+      "id": "dewars",
+      "name": "Cryogenic Cylinders",
+      "description": "Multi-layer super-insulated stainless steel cylinders for liquid gas storage and transport. Ideal for industrial welding and medical oxygen.",
+      "image": "/images/products/cylinder.jpg",
+      "link": "/products/dewars",
+      "specs": ["80L", "100L", "175L", "195L", "210L", "410L", "500L"]
+    },
+    {
+      "id": "microbulk",
+      "name": "Microbulk Systems",
+      "description": "Integrated gas supply solution replacing high-pressure cylinders. Pallet design for on-site filling.",
+      "image": "/images/products/microbulk.jpg",
+      "link": "/products/microbulk",
+      "specs": ["1000L", "2000L", "3000L", "5000L", "Smart Monitor", "Telemetry"]
+    },
+    {
+      "id": "components",
+      "name": "Precision Components",
+      "description": "A complete range of cryogenic accessories ensuring system safety and stability.",
+      "image": "/images/products/lorry-tanker.jpg",
+      "link": "/products/components",
+      "variants": [
+        {
+          "name": "Cryogenic Valves",
+          "specs": ["Safety Valves", "Globe Valves", "Check Valves", "Emergency Shut-off"],
+          "image": "/images/products/lorry-tanker.jpg"
+        },
+        {
+          "name": "Instruments & Piping",
+          "specs": ["Pressure Regulators", "Level Gauges", "VIP Vacuum Pipe", "Connectors"],
+          "image": "/images/products/lorry-tanker.jpg"
+        }
+      ]
+    }
+  ]
+}

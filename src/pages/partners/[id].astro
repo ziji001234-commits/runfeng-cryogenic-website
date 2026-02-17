@@ -1,0 +1,230 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getPartners, getPartnerBySlug, transformWordPressPartner } from "../../lib/wordpress";
+
+export async function getStaticPaths() {
+  const wpPartners = await getPartners();
+
+  if (wpPartners && wpPartners.length > 0) {
+    return wpPartners.map((partner: any) => ({
+      params: { id: partner.slug },
+      props: { slug: partner.slug },
+    }));
+  }
+
+  return [];
+}
+
+const { slug } = Astro.props;
+const wpPartner = await getPartnerBySlug(slug);
+
+if (!wpPartner) {
+  return Astro.redirect('/404');
+}
+
+const partner = transformWordPressPartner(wpPartner);
+---
+
+<MainLayout
+  title={`${partner.name} | Runfeng Cryogenic`}
+  description={`${partner.industry} - ${partner.tags.join(', ')}`}
+>
+  <!-- Hero Section -->
+  <section class="relative h-[60vh] min-h-[400px] overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src={partner.image}
+        alt={partner.name}
+        class="w-full h-full object-cover"
+        onerror="this.src='https://placehold.co/1920x1080/1e293b/ffffff?text=Case+Study'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-slate-900/30"></div>
+    </div>
+    
+    <div class="relative h-full flex items-end">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-slate-400 text-sm mb-6">
+          <a href="/" class="hover:text-white transition-colors">Home</a>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          <a href="/factory" class="hover:text-white transition-colors">Factory</a>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+          <span class="text-white">{partner.name}</span>
+        </nav>
+        
+        <div class="max-w-4xl">
+          <!-- Industry Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/20 backdrop-blur-sm border border-cyan-500/30 text-cyan-400 rounded-full text-sm font-semibold mb-6">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            {partner.industry}
+          </div>
+          
+          <!-- Title -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            {partner.name}
+          </h1>
+          
+          <!-- Tags -->
+          {partner.tags.length > 0 && (
+            <div class="flex flex-wrap gap-2">
+              {partner.tags.map((tag: string) => (
+                <span class="px-3 py-1 bg-white/10 backdrop-blur-sm text-white/80 text-sm rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="py-16 lg:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+          <h2 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+            <span class="w-1 h-8 bg-cyan-500 rounded-full"></span>
+            Project Overview
+          </h2>
+          
+          {partner.content ? (
+            <div class="prose prose-lg prose-slate max-w-none prose-headings:text-slate-900 prose-headings:font-bold prose-p:text-slate-600 prose-a:text-cyan-600 prose-img:rounded-xl prose-img:shadow-lg" set:html={partner.content} />
+          ) : (
+            <p class="text-slate-600 text-lg leading-relaxed">
+              This case study showcases our expertise in providing cryogenic solutions for {partner.industry.toLowerCase()} applications. 
+              Our team delivered customized solutions that met the specific requirements of {partner.name}.
+            </p>
+          )}
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-8">
+            <!-- Project Info Card -->
+            <div class="bg-gradient-to-br from-slate-50 to-white rounded-2xl border border-slate-200 p-8 shadow-sm mb-8">
+              <h3 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Project Details
+              </h3>
+              
+              <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 bg-cyan-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-slate-500">Industry</div>
+                    <div class="font-semibold text-slate-900">{partner.industry}</div>
+                  </div>
+                </div>
+                
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 bg-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-sm text-slate-500">Products Used</div>
+                    <div class="font-semibold text-slate-900">{partner.tags.slice(0, 3).join(', ') || 'Cryogenic Equipment'}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- CTA Card -->
+            <div class="bg-gradient-to-br from-cyan-600 to-teal-600 rounded-2xl p-8 text-white">
+              <h3 class="text-xl font-bold mb-3">Need a Similar Solution?</h3>
+              <p class="text-cyan-100 mb-6 text-sm">
+                Our engineering team is ready to provide customized cryogenic solutions for your specific requirements.
+              </p>
+              <a 
+                href="/contact" 
+                class="inline-flex items-center gap-2 w-full justify-center px-6 py-3 bg-white text-cyan-700 font-semibold rounded-xl hover:bg-cyan-50 transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                Request a Quote
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  {partner.gallery && partner.gallery.length > 0 && (
+    <section class="py-16 lg:py-24 bg-slate-50">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+          <span class="w-1 h-8 bg-cyan-500 rounded-full"></span>
+          Project Gallery
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {partner.gallery.map((img: string, index: number) => (
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden group">
+              <img 
+                src={img} 
+                alt={`${partner.name} - Image ${index + 1}`}
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA Section -->
+  <section class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-cyan-900 to-slate-900"></div>
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+    
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+        Ready to Start Your Project?
+      </h2>
+      <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-10">
+        Contact us today to discuss how we can help with your cryogenic needs.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a 
+          href="/contact" 
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-cyan-500 text-white font-semibold rounded-xl hover:bg-cyan-400 transition-all shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          Contact Us
+        </a>
+        <a 
+          href="/factory" 
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-xl text-white font-semibold rounded-xl border border-white/20 hover:bg-white/20 transition-all hover:scale-105"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          View More Cases
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

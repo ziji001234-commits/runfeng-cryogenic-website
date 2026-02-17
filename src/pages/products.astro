@@ -1,0 +1,486 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import InquiryCart from '../components/InquiryCart.astro';
+import QuickViewModal from '../components/QuickViewModal.astro';
+import { getProducts, transformWordPressProduct } from '../lib/wordpress';
+
+const wpProducts = await getProducts();
+const products = wpProducts.length > 0 
+  ? wpProducts.map(transformWordPressProduct)
+  : [];
+
+const categories = [
+  { id: 'All', name: 'All Products' },
+  { id: 'tanks', name: 'Storage Tanks' },
+  { id: 'microbulk', name: 'Microbulk Tanks' },
+  { id: 'cylinders', name: 'Dewar Cylinders' }
+];
+
+const capacityRanges = [
+  { id: 'all', name: 'All Capacities' },
+  { id: '0-500', name: '0 - 500 L' },
+  { id: '500-2000', name: '500 - 2000 L' },
+  { id: '2000-10000', name: '2000 - 10000 L' },
+  { id: '10000+', name: '10000+ L' }
+];
+
+const mediaTypes = [
+  { id: 'all', name: 'All Media' },
+  { id: 'LOX', name: 'Liquid Oxygen (LOX)' },
+  { id: 'LIN', name: 'Liquid Nitrogen (LIN)' },
+  { id: 'LAr', name: 'Liquid Argon (LAr)' },
+  { id: 'LNG', name: 'Liquefied Natural Gas (LNG)' },
+  { id: 'LCO2', name: 'Liquid CO₂' }
+];
+
+const ITEMS_PER_PAGE = 9;
+---
+
+<Layout 
+  title="Cryogenic Storage Tanks Catalog | LOX, LIN, LAr, LNG Tanks & Dewars"
+  description="Browse our complete catalog of cryogenic storage tanks, microbulk systems, and dewar cylinders. High-quality ASME/GB certified vessels for industrial and medical gas storage."
+>
+  <Navbar />
+  
+  <div class="bg-slate-50 min-h-screen pb-20">
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+      <div class="container mx-auto px-4 py-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-3">
+              Product Catalog
+              <span class="text-xs bg-cyan-50 text-cyan-700 px-2 py-1 rounded border border-cyan-100 font-normal" id="header-count">
+                {products.length} Items
+              </span>
+            </h1>
+            <p class="text-sm text-slate-500 mt-1">Global Supply • Manufacturer Direct • ASME/ISO Certified</p>
+          </div>
+
+          <div class="relative max-w-md w-full">
+            <input type="text" id="search-input" placeholder="Search by keywords..."
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500 text-sm transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-3 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12 flex flex-col lg:flex-row gap-10 lg:items-start">
+      <aside class="w-full lg:w-[280px] flex-shrink-0">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm sticky top-32 space-y-6">
+          <div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                </svg>
+                Categories
+              </h3>
+              <button id="reset-filters" class="text-xs text-cyan-600 hover:text-cyan-700 font-medium transition-colors">
+                Reset All
+              </button>
+            </div>
+
+            <div class="space-y-1" id="category-list">
+              {categories.map((c, index) => (
+                <button
+                  class={`category-btn w-full text-left px-4 py-3 rounded-lg transition-all flex items-center justify-between group ${index === 0 ? 'bg-slate-900 text-white font-medium shadow-md' : 'text-slate-800 hover:bg-slate-50 hover:text-cyan-600'}`}
+                  data-category={c.id}
+                >
+                  <span class="category-name flex-1">{c.name}</span>
+                  <span class="category-count text-xs opacity-60 group-hover:opacity-100 transition-opacity">
+                    {c.id === 'All' ? products.length : products.filter(p => p.category === c.id).length}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4">
+            <h4 class="font-bold text-slate-900 mb-3 text-sm">Capacity Range</h4>
+            <div class="space-y-2" id="capacity-list">
+              {capacityRanges.map((c, index) => (
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="radio" name="capacity" value={c.id} class="w-4 h-4 text-cyan-600 border-slate-300 focus:ring-cyan-500" checked={index === 0} />
+                  <span class="text-sm text-slate-600 group-hover:text-slate-900 transition-colors">{c.name}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-4">
+            <h4 class="font-bold text-slate-900 mb-3 text-sm">Storage Media</h4>
+            <div class="space-y-2" id="media-list">
+              {mediaTypes.map((m, index) => (
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="checkbox" value={m.id} class="media-checkbox w-4 h-4 text-cyan-600 border-slate-300 rounded focus:ring-cyan-500" checked={index === 0} disabled={index === 0} />
+                  <span class="text-sm text-slate-600 group-hover:text-slate-900 transition-colors">{m.name}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="flex-1">
+        <div class="mb-6 flex items-center justify-between flex-wrap gap-4">
+          <p class="text-sm text-slate-600">
+            Showing <span class="font-bold text-slate-900" id="product-count">{Math.min(products.length, ITEMS_PER_PAGE)}</span> of <span class="font-bold text-slate-900" id="total-count">{products.length}</span> results
+          </p>
+          <div class="flex items-center gap-3">
+            <select id="sort-select" class="text-sm border border-slate-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-500">
+              <option value="default">Sort by: Default</option>
+              <option value="name-asc">Name: A-Z</option>
+              <option value="name-desc">Name: Z-A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="products-grid">
+          {products.map((p) => (
+            <div 
+              class="product-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col relative" 
+              data-category={p.category} 
+              data-name={p.name.toLowerCase()} 
+              data-model={p.model.toLowerCase()}
+              data-capacity={p.capacity || '0'}
+              data-media={p.mediaTypes?.join(',') || ''}
+            >
+              {p.isHot && (
+                <div class="absolute top-4 left-4 bg-cyan-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm z-10 uppercase tracking-wider">Hot</div>
+              )}
+              
+              <div class="relative aspect-[4/3] overflow-hidden bg-slate-100">
+                <img 
+                  src={p.image} 
+                  alt={p.name}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div class="absolute bottom-4 left-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                  <button 
+                    class="quick-view-btn flex-1 bg-white text-slate-900 py-2 rounded-lg font-medium text-sm hover:bg-cyan-600 hover:text-white transition-colors text-center shadow-lg"
+                    data-product-id={p.id}
+                    data-product-name={p.name}
+                    data-product-model={p.model}
+                    data-product-category={p.category}
+                    data-product-description={p.description}
+                    data-product-image={p.image}
+                    data-product-specs={JSON.stringify(p.keyAttributes || [])}
+                  >
+                    Quick View
+                  </button>
+                  <button 
+                    class="add-to-inquiry-btn bg-slate-100 text-slate-700 px-3 py-2 rounded-lg font-medium text-sm hover:bg-cyan-600 hover:text-white transition-colors shadow-lg"
+                    data-product-id={p.id}
+                    data-product-name={p.name}
+                    data-product-model={p.model}
+                    data-product-image={p.image}
+                    title="Add to Inquiry"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-100 uppercase tracking-wider">{p.category}</span>
+                  <span class="text-xs text-slate-400 font-mono">{p.model}</span>
+                </div>
+                
+                <h4 class="text-lg font-bold text-slate-800 leading-snug line-clamp-2 group-hover:text-cyan-600 transition-colors mb-2">{p.name}</h4>
+                
+                <p class="text-sm text-slate-500 line-clamp-2 flex-1 mb-4">{p.description}</p>
+
+                <div class="w-full h-px bg-slate-100 mb-4"></div>
+
+                <div class="flex items-center justify-between">
+                  {p.price ? (
+                    <span class="text-lg font-bold text-cyan-600">{p.price}</span>
+                  ) : (
+                    <span class="text-sm text-slate-400 italic">Contact for price</span>
+                  )}
+                  <a href={`/products/${p.id}`} class="px-4 py-2 bg-slate-50 text-slate-700 text-sm font-medium rounded-lg hover:bg-cyan-600 hover:text-white transition-colors">
+                    Details
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div id="no-results" class="hidden text-center py-16">
+          <svg xmlns="http://www.w3.org/2000/svg" class="mx-auto text-slate-300 mb-4 w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">No products found</h3>
+          <p class="text-slate-600">Try adjusting your search or filter criteria</p>
+        </div>
+
+        <div id="pagination" class="mt-10 flex items-center justify-center gap-2">
+          <button id="prev-page" class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 hover:border-cyan-500 hover:text-cyan-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <div id="page-numbers" class="flex items-center gap-1"></div>
+          <button id="next-page" class="px-4 py-2 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 hover:border-cyan-500 hover:text-cyan-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <Footer />
+  <InquiryCart items={[]} />
+  <QuickViewModal products={products} />
+
+  <script define:vars={{ ITEMS_PER_PAGE }}>
+    const searchInput = document.getElementById('search-input');
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const productsGrid = document.getElementById('products-grid');
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
+    const productCount = document.getElementById('product-count');
+    const totalCount = document.getElementById('total-count');
+    const headerCount = document.getElementById('header-count');
+    const noResults = document.getElementById('no-results');
+    const resetFilters = document.getElementById('reset-filters');
+    const sortSelect = document.getElementById('sort-select');
+    const capacityRadios = document.querySelectorAll('input[name="capacity"]');
+    const mediaCheckboxes = document.querySelectorAll('.media-checkbox');
+    const pagination = document.getElementById('pagination');
+    const pageNumbers = document.getElementById('page-numbers');
+    const prevPage = document.getElementById('prev-page');
+    const nextPage = document.getElementById('next-page');
+
+    let currentCategory = 'All';
+    let searchQuery = '';
+    let currentCapacity = 'all';
+    let selectedMedia = ['all'];
+    let currentPage = 1;
+    let filteredProducts = [...productCards];
+
+    function filterProducts() {
+      filteredProducts = productCards.filter(card => {
+        const htmlCard = card;
+        const cardCategory = htmlCard.dataset.category;
+        const cardName = htmlCard.dataset.name || '';
+        const cardModel = htmlCard.dataset.model || '';
+        const cardCapacity = parseInt(htmlCard.dataset.capacity) || 0;
+        const cardMedia = htmlCard.dataset.media?.split(',') || [];
+        
+        const categoryMatch = currentCategory === 'All' || cardCategory === currentCategory;
+        const searchMatch = !searchQuery || cardName.includes(searchQuery) || cardModel.includes(searchQuery);
+        
+        let capacityMatch = true;
+        if (currentCapacity !== 'all') {
+          switch (currentCapacity) {
+            case '0-500': capacityMatch = cardCapacity >= 0 && cardCapacity < 500; break;
+            case '500-2000': capacityMatch = cardCapacity >= 500 && cardCapacity < 2000; break;
+            case '2000-10000': capacityMatch = cardCapacity >= 2000 && cardCapacity < 10000; break;
+            case '10000+': capacityMatch = cardCapacity >= 10000; break;
+          }
+        }
+        
+        let mediaMatch = selectedMedia.includes('all');
+        if (!mediaMatch) {
+          mediaMatch = cardMedia.some(m => selectedMedia.includes(m));
+        }
+        
+        return categoryMatch && searchMatch && capacityMatch && mediaMatch;
+      });
+
+      currentPage = 1;
+      renderProducts();
+      renderPagination();
+    }
+
+    function renderProducts() {
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
+      const visibleProducts = filteredProducts.slice(start, end);
+
+      productCards.forEach(card => card.style.display = 'none');
+      visibleProducts.forEach(card => card.style.display = '');
+
+      if (productCount) productCount.textContent = visibleProducts.length.toString();
+      if (totalCount) totalCount.textContent = filteredProducts.length.toString();
+      if (headerCount) headerCount.textContent = `${filteredProducts.length} Items`;
+      if (noResults) noResults.classList.toggle('hidden', filteredProducts.length > 0);
+    }
+
+    function renderPagination() {
+      const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+      
+      if (totalPages <= 1) {
+        pagination.classList.add('hidden');
+        return;
+      }
+      
+      pagination.classList.remove('hidden');
+      pageNumbers.innerHTML = '';
+      
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.className = `px-4 py-2 rounded-lg font-medium transition-all ${
+          i === currentPage 
+            ? 'bg-cyan-600 text-white shadow-md' 
+            : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-cyan-500'
+        }`;
+        btn.textContent = i;
+        btn.addEventListener('click', () => {
+          currentPage = i;
+          renderProducts();
+          renderPagination();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        pageNumbers.appendChild(btn);
+      }
+
+      if (prevPage) prevPage.disabled = currentPage === 1;
+      if (nextPage) nextPage.disabled = currentPage === totalPages;
+    }
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const htmlBtn = btn;
+        categoryBtns.forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-white', 'font-medium', 'shadow-md');
+          b.classList.add('text-slate-800', 'hover:bg-slate-50', 'hover:text-cyan-600');
+        });
+        
+        htmlBtn.classList.remove('text-slate-800', 'hover:bg-slate-50', 'hover:text-cyan-600');
+        htmlBtn.classList.add('bg-slate-900', 'text-white', 'font-medium', 'shadow-md');
+        
+        currentCategory = htmlBtn.dataset.category || 'All';
+        filterProducts();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        filterProducts();
+      });
+    }
+
+    capacityRadios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        currentCapacity = e.target.value;
+        filterProducts();
+      });
+    });
+
+    mediaCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', (e) => {
+        const value = e.target.value;
+        if (value === 'all') {
+          selectedMedia = ['all'];
+          mediaCheckboxes.forEach(cb => {
+            if (cb.value !== 'all') cb.checked = false;
+          });
+        } else {
+          selectedMedia = selectedMedia.filter(m => m !== 'all');
+          const allCheckbox = document.querySelector('.media-checkbox[value="all"]');
+          if (allCheckbox) allCheckbox.checked = false;
+          
+          if (e.target.checked) {
+            selectedMedia.push(value);
+          } else {
+            selectedMedia = selectedMedia.filter(m => m !== value);
+          }
+          
+          if (selectedMedia.length === 0) {
+            selectedMedia = ['all'];
+            if (allCheckbox) allCheckbox.checked = true;
+          }
+        }
+        filterProducts();
+      });
+    });
+
+    if (resetFilters) {
+      resetFilters.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        currentCategory = 'All';
+        currentCapacity = 'all';
+        selectedMedia = ['all'];
+        currentPage = 1;
+        
+        categoryBtns.forEach((b, index) => {
+          b.classList.remove('bg-slate-900', 'text-white', 'font-medium', 'shadow-md', 'text-slate-800', 'hover:bg-slate-50', 'hover:text-cyan-600');
+          if (index === 0) {
+            b.classList.add('bg-slate-900', 'text-white', 'font-medium', 'shadow-md');
+          } else {
+            b.classList.add('text-slate-800', 'hover:bg-slate-50', 'hover:text-cyan-600');
+          }
+        });
+        
+        capacityRadios.forEach((r, i) => r.checked = i === 0);
+        mediaCheckboxes.forEach((cb, i) => { cb.checked = i === 0; });
+        
+        filterProducts();
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        const sortValue = e.target.value;
+        
+        filteredProducts.sort((a, b) => {
+          const nameA = a.querySelector('h4')?.textContent || '';
+          const nameB = b.querySelector('h4')?.textContent || '';
+          
+          switch (sortValue) {
+            case 'name-asc': return nameA.localeCompare(nameB);
+            case 'name-desc': return nameB.localeCompare(nameA);
+            default: return 0;
+          }
+        });
+        
+        filteredProducts.forEach(card => productsGrid.appendChild(card));
+        renderProducts();
+      });
+    }
+
+    if (prevPage) {
+      prevPage.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderProducts();
+          renderPagination();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    if (nextPage) {
+      nextPage.addEventListener('click', () => {
+        const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderProducts();
+          renderPagination();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    }
+
+    filterProducts();
+  </script>
+</Layout>

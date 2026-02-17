@@ -1,0 +1,59 @@
+---
+/**
+ * BackToTop - 返回顶部按钮组件
+ * 平滑滚动返回页面顶部，带有优雅的显示/隐藏动画
+ */
+---
+
+<button 
+  id="back-to-top" 
+  class="fixed bottom-8 right-8 z-50 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg opacity-0 invisible translate-y-4 transition-all duration-300 hover:bg-cyan-500 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 group"
+  aria-label="返回顶部"
+>
+  <svg 
+    class="w-5 h-5 mx-auto transition-transform duration-300 group-hover:-translate-y-0.5" 
+    fill="none" 
+    stroke="currentColor" 
+    viewBox="0 0 24 24"
+  >
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+  </svg>
+</button>
+
+<script>
+  const backToTopBtn = document.getElementById('back-to-top');
+  const SCROLL_THRESHOLD = 300;
+
+  function toggleBackToTop() {
+    if (window.scrollY > SCROLL_THRESHOLD) {
+      backToTopBtn?.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+      backToTopBtn?.classList.add('opacity-100', 'visible', 'translate-y-0');
+    } else {
+      backToTopBtn?.classList.add('opacity-0', 'invisible', 'translate-y-4');
+      backToTopBtn?.classList.remove('opacity-100', 'visible', 'translate-y-0');
+    }
+  }
+
+  // 滚动监听
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        toggleBackToTop();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // 点击返回顶部
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+
+  // 初始化
+  document.addEventListener('DOMContentLoaded', toggleBackToTop);
+</script>

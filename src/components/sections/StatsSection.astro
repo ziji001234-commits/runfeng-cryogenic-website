@@ -1,0 +1,61 @@
+---
+interface Stat {
+	value: string;
+	unit?: string;
+	label: string;
+	icon?: string;
+	color?: string;
+}
+
+interface StatsSectionProps {
+	title?: string;
+	description?: string;
+	stats?: Stat[];
+	backgroundImage?: string;
+}
+
+const { 
+	title = 'Manufacturing Capabilities',
+	description = '',
+	stats = [
+		{ value: '50,000', unit: ' 平方米', label: '生产基地', color: '#3B82F6' },
+		{ value: '98', unit: ' %', label: '自动化率', color: '#10B981' },
+		{ value: '5000+', unit: '', label: '年产值', color: '#F59E0B' },
+		{ value: '0', unit: '', label: '安全记录', color: '#EF4444' },
+	],
+	backgroundImage = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=industrial%20factory%20with%20large%20storage%20tanks%2C%20professional%20photography%2C%20blue%20hour%2C%20dramatic%20lighting&image_size=landscape_16_9'
+} = Astro.props;
+---
+
+<section class="py-20 relative overflow-hidden">
+	<div class="absolute inset-0">
+		<img 
+			src={backgroundImage} 
+			alt="Factory background" 
+			class="w-full h-full object-cover"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/80 to-[#0F172A]/60" />
+	</div>
+	
+	<div class="container mx-auto px-6 relative z-10">
+		{title && (
+			<div class="text-center max-w-3xl mx-auto mb-16">
+				<h2 class="text-5xl md:text-6xl font-bold text-white">{title}</h2>
+				{description && <p class="text-lg text-slate-300 mt-4">{description}</p>}
+			</div>
+		)}
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+			{stats.map((stat, index) => (
+				<div class="bg-black/30 backdrop-blur-lg rounded-2xl p-8 border border-white/10 transition-all duration-300 hover:bg-black/40 hover:border-white/20">
+					<div class="text-5xl md:text-6xl font-bold mb-3" style={{ color: stat.color || '#FFFFFF' }}>
+						{stat.value}<span class="text-3xl md:text-4xl ml-1">{stat.unit}</span>
+					</div>
+					<div class="text-base md:text-lg text-slate-300 uppercase tracking-wider font-medium">
+						{stat.label}
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>

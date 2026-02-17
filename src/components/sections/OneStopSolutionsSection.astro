@@ -1,0 +1,103 @@
+---
+interface Solution {
+	id: string;
+	title: string;
+	description: string;
+	icon: string;
+}
+
+interface OneStopSolutionsSectionProps {
+	title?: string;
+	description?: string;
+	solutions?: Solution[];
+}
+
+const { 
+	title = 'Our Service',
+	description = 'One-Stop Cryogenic Solutions',
+	solutions = [
+		{
+			id: 'solution-1',
+			title: 'Design & Engineering',
+			description: 'Custom cryogenic system design tailored to your specific requirements',
+			icon: '📐',
+		},
+		{
+			id: 'solution-2',
+			title: 'Manufacturing',
+			description: 'State-of-the-art production with strict quality control',
+			icon: '🏭',
+		},
+		{
+			id: 'solution-3',
+			title: 'Installation',
+			description: 'Professional installation and commissioning services',
+			icon: '🔧',
+		},
+		{
+			id: 'solution-4',
+			title: 'Maintenance',
+			description: 'Comprehensive after-sales support and maintenance',
+			icon: '🛠️',
+		},
+	]
+} = Astro.props;
+---
+
+<section class="py-20 bg-gradient-to-br from-[#003366] via-[#004466] to-[#003366] relative overflow-hidden">
+	<div class="absolute inset-0 opacity-5">
+		<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00AEEF] rounded-full blur-3xl" />
+	</div>
+	
+	<div class="container mx-auto px-6 relative z-10">
+		<div class="text-center max-w-4xl mx-auto mb-16">
+			<span class="text-[#00AEEF] font-bold tracking-widest uppercase text-sm">Services</span>
+			<h2 class="text-4xl md:text-5xl font-black text-white mt-4 mb-6">
+				{title}
+			</h2>
+			<p class="text-xl text-slate-300 leading-relaxed">
+				{description}
+			</p>
+		</div>
+
+		<div class="relative">
+			<div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#00AEEF] to-transparent opacity-30" />
+			
+			<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+				{solutions.map((solution, index) => (
+					<div class="relative group">
+						<div class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#00AEEF] rounded-full shadow-lg shadow-[#00AEEF]/50 z-10 group-hover:scale-150 transition-transform duration-300" />
+						
+						<div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-[#00AEEF]/20">
+							<div class="text-center mb-4">
+								<div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#00AEEF] to-[#0090D0] rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-[#00AEEF]/30 group-hover:scale-110 transition-transform duration-300">
+									{solution.icon}
+								</div>
+							</div>
+							
+							<div class="text-center mb-3">
+								<div class="inline-block px-4 py-1 bg-[#00AEEF]/20 text-[#00AEEF] text-xs font-bold rounded-full uppercase tracking-wider">
+									Step {index + 1}
+								</div>
+							</div>
+							
+							<h3 class="text-lg font-black text-white text-center mb-3 group-hover:text-[#00AEEF] transition-colors">
+								{solution.title}
+							</h3>
+							
+							<p class="text-slate-300 text-sm leading-relaxed text-center">
+								{solution.description}
+							</p>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+		
+		<div class="mt-16 text-center">
+			<p class="text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+				We provide complete lifecycle services, not just equipment. From initial concept to final operation.
+			</p>
+		</div>
+	</div>
+</section>

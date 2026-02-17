@@ -1,0 +1,81 @@
+---
+interface Project {
+	id: string;
+	title: string;
+	description: string;
+	image: string;
+	location: string;
+}
+
+interface ProjectRealitySectionProps {
+	title?: string;
+	description?: string;
+	projects?: Project[];
+}
+
+const { 
+	title = 'Project Reality',
+	description = 'Real-world applications of our cryogenic solutions',
+	projects = [
+		{
+			id: 'project-1',
+			title: 'Inner Mongolia Desert Project',
+			description: 'Successfully deployed 100m³ cryogenic storage tanks in extreme desert conditions (-30°C to +50°C)',
+			image: 'https://placehold.co/800x600/003366/ffffff?text=Inner+Mongolia+Project',
+			location: 'Inner Mongolia, China',
+		},
+		{
+			id: 'project-2',
+			title: 'Central Asia Logistics Hub',
+			description: 'Integrated microbulk systems for major logistics hub serving multiple industries',
+			image: 'https://placehold.co/800x600/003366/ffffff?text=Central+Asia+Hub',
+			location: 'Central Asia',
+		},
+		{
+			id: 'project-3',
+			title: 'National Institute Partnership',
+			description: 'Provided precision cryogenic components for critical research facilities',
+			image: 'https://placehold.co/800x600/003366/ffffff?text=National+Institute',
+			location: 'Multiple Locations',
+		},
+	]
+} = Astro.props;
+---
+
+<section class="py-20 bg-slate-50">
+	<div class="container mx-auto px-6">
+		<div class="text-center max-w-3xl mx-auto mb-16">
+			<span class="text-[#00AEEF] font-bold tracking-wider uppercase text-sm">Projects</span>
+			<h2 class="text-4xl md:text-5xl font-bold text-[#003366] mt-2">{title}</h2>
+			<p class="text-lg text-slate-600 mt-4">{description}</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			{projects.map((project) => (
+				<div class="bg-white rounded-2xl shadow-lg overflow-hidden group hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+					<div class="relative aspect-[4/3] overflow-hidden">
+						<img
+							src={project.image}
+							alt={project.title}
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+						/>
+						<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+						<div class="absolute bottom-4 left-4 right-4">
+							<span class="inline-block px-3 py-1 bg-[#00AEEF] text-white text-sm font-bold rounded-full">
+								{project.location}
+							</span>
+						</div>
+					</div>
+					<div class="p-6">
+						<h3 class="text-xl font-bold text-[#003366] mb-3 group-hover:text-[#00AEEF] transition-colors">
+							{project.title}
+						</h3>
+						<p class="text-slate-600 text-sm leading-relaxed">
+							{project.description}
+						</p>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,38 @@
+---
+/**
+ * ReadingProgress - 阅读进度条组件
+ * 显示当前页面阅读进度，提供视觉反馈
+ */
+---
+
+<div id="reading-progress" class="fixed top-0 left-0 w-full h-1 z-[100] bg-slate-200/30">
+  <div id="progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-cyan-400 transition-all duration-150 ease-out" style="width: 0%"></div>
+</div>
+
+<script>
+  function updateReadingProgress() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    
+    const progressBar = document.getElementById('progress-bar');
+    if (progressBar) {
+      progressBar.style.width = `${progress}%`;
+    }
+  }
+
+  // 使用 requestAnimationFrame 优化滚动性能
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        updateReadingProgress();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // 初始化
+  document.addEventListener('DOMContentLoaded', updateReadingProgress);
+</script>

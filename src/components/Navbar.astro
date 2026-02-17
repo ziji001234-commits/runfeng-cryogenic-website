@@ -1,0 +1,233 @@
+---
+const { 
+	currentPath = '/',
+} = Astro.props;
+
+const navItems = [
+	{ name: 'Home', href: '/' },
+	{ name: 'Products', href: '/products', hasDropdown: true, dropdownItems: [
+		{ name: 'All Products', href: '/products' },
+		{ name: 'Cryogenic Tanks', href: '/products?category=tanks' },
+		{ name: 'Dewar Cylinders', href: '/products?category=dewars' },
+		{ name: 'Microbulk Systems', href: '/products?category=microbulk' },
+		{ name: 'Components', href: '/products?category=components' },
+	]},
+	{ name: 'Projects', href: '/projects' },
+	{ name: 'Factory', href: '/factory' },
+	{ name: 'News', href: '/news' },
+	{ name: 'Contact', href: '/contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+	<div class="container mx-auto px-4 lg:px-8">
+		<div class="flex items-center justify-between h-16 lg:h-20">
+			<!-- Logo -->
+			<a href="/" class="flex items-center gap-3 group">
+				<div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-shadow">
+					<span class="text-white font-bold text-lg">R</span>
+				</div>
+				<div class="hidden sm:block">
+					<span class="text-lg font-bold text-white tracking-tight">RUNFENG</span>
+					<span class="text-xs text-slate-400 block -mt-1 tracking-widest">CRYOGENIC</span>
+				</div>
+			</a>
+
+			<!-- Desktop Navigation -->
+			<nav class="hidden lg:flex items-center gap-1">
+				{navItems.map((item) => (
+					item.hasDropdown ? (
+						<div class="relative group">
+							<button class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 rounded-lg hover:bg-white/5">
+								{item.name}
+								<svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+								</svg>
+							</button>
+							<div class="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+								<div class="glass rounded-xl p-2 min-w-[200px] shadow-xl shadow-black/20">
+									{item.dropdownItems?.map((dropdownItem) => (
+										<a 
+											href={dropdownItem.href}
+											class="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+										>
+											{dropdownItem.name}
+										</a>
+									))}
+								</div>
+							</div>
+						</div>
+					) : (
+						<a 
+							href={item.href}
+							class={`px-4 py-2 text-sm font-medium transition-colors rounded-lg ${
+								currentPath === item.href 
+									? 'text-cyan-400 bg-cyan-500/10' 
+									: 'text-slate-300 hover:text-white hover:bg-white/5'
+							}`}
+						>
+							{item.name}
+						</a>
+					)
+				))}
+			</nav>
+
+			<!-- Right Side Actions -->
+			<div class="hidden lg:flex items-center gap-3">
+				<!-- Language Switcher -->
+				<button class="p-2 text-slate-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+					</svg>
+				</button>
+				
+				<!-- CTA Button -->
+				<a href="/contact" class="btn-primary text-sm px-5 py-2.5">
+					<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+					</svg>
+					Get Quote
+				</a>
+			</div>
+
+			<!-- Mobile Menu Button -->
+			<button 
+				id="mobile-menu-trigger"
+				class="lg:hidden p-2 text-slate-300 hover:text-white transition-colors rounded-lg hover:bg-white/5"
+			>
+				<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<!-- Mobile Menu -->
+	<div id="mobile-menu" class="fixed inset-0 z-50 hidden lg:hidden">
+		<div id="mobile-menu-overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+		<div class="absolute right-0 top-0 bottom-0 w-80 max-w-full bg-slate-900 border-l border-slate-800 transform transition-transform duration-300 translate-x-full" id="mobile-menu-content">
+			<div class="flex flex-col h-full">
+				<!-- Header -->
+				<div class="flex items-center justify-between p-4 border-b border-slate-800">
+					<div class="flex items-center gap-2">
+						<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+							<span class="text-white font-bold text-sm">R</span>
+						</div>
+						<span class="text-sm font-bold text-white">RUNFENG</span>
+					</div>
+					<button id="mobile-menu-close" class="p-2 text-slate-400 hover:text-white transition-colors rounded-lg hover:bg-white/5">
+						<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+						</svg>
+					</button>
+				</div>
+				
+				<!-- Navigation -->
+				<nav class="flex-1 overflow-y-auto p-4">
+					<div class="space-y-1">
+						{navItems.map((item) => (
+							item.hasDropdown ? (
+								<div class="space-y-1">
+									<a href={item.href} class="block px-4 py-3 text-white font-medium rounded-lg hover:bg-white/5 transition-colors">
+										{item.name}
+									</a>
+									<div class="pl-4 space-y-1">
+										{item.dropdownItems?.map((dropdownItem) => (
+											<a 
+												href={dropdownItem.href}
+												class="block px-4 py-2 text-sm text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+											>
+												{dropdownItem.name}
+											</a>
+										))}
+									</div>
+								</div>
+							) : (
+								<a 
+									href={item.href}
+									class={`block px-4 py-3 font-medium rounded-lg transition-colors ${
+										currentPath === item.href 
+											? 'text-cyan-400 bg-cyan-500/10' 
+											: 'text-white hover:bg-white/5'
+									}`}
+								>
+									{item.name}
+								</a>
+							)
+						))}
+					</div>
+				</nav>
+				
+				<!-- Footer -->
+				<div class="p-4 border-t border-slate-800 space-y-3">
+					<a href="/contact" class="btn-primary w-full justify-center text-sm">
+						<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+						</svg>
+						Get a Quote
+					</a>
+					<p class="text-xs text-slate-500 text-center">
+						&copy; 2024 Runfeng Cryogenic
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
+
+<script>
+	// 滚动时改变导航栏样式
+	const navbar = document.getElementById('navbar');
+	let lastScrollY = window.scrollY;
+
+	function updateNavbar() {
+		const scrollY = window.scrollY;
+		
+		if (scrollY > 50) {
+			navbar?.classList.add('glass-dark', 'shadow-lg', 'shadow-black/10');
+			navbar?.classList.remove('bg-transparent');
+		} else {
+			navbar?.classList.remove('glass-dark', 'shadow-lg', 'shadow-black/10');
+			navbar?.classList.add('bg-transparent');
+		}
+		
+		lastScrollY = scrollY;
+	}
+
+	window.addEventListener('scroll', updateNavbar, { passive: true });
+	updateNavbar();
+
+	// 移动端菜单
+	const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
+	const mobileMenu = document.getElementById('mobile-menu');
+	const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+	const mobileMenuClose = document.getElementById('mobile-menu-close');
+	const mobileMenuContent = document.getElementById('mobile-menu-content');
+
+	function openMobileMenu() {
+		mobileMenu?.classList.remove('hidden');
+		document.body.style.overflow = 'hidden';
+		setTimeout(() => {
+			mobileMenuContent?.classList.remove('translate-x-full');
+		}, 10);
+	}
+
+	function closeMobileMenu() {
+		mobileMenuContent?.classList.add('translate-x-full');
+		setTimeout(() => {
+			mobileMenu?.classList.add('hidden');
+			document.body.style.overflow = '';
+		}, 300);
+	}
+
+	mobileMenuTrigger?.addEventListener('click', openMobileMenu);
+	mobileMenuOverlay?.addEventListener('click', closeMobileMenu);
+	mobileMenuClose?.addEventListener('click', closeMobileMenu);
+
+	// ESC 键关闭菜单
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape') {
+			closeMobileMenu();
+		}
+	});
+</script>

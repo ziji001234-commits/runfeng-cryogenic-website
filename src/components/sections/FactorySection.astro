@@ -1,0 +1,78 @@
+---
+const { 
+	title = 'Smart Manufacturing Factory',
+} = Astro.props;
+---
+
+<section class="bg-slate-900">
+	<div class="container mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 px-4">
+		<div>
+			<h2 class="text-4xl font-bold text-white mb-6">
+				Leading Manufacturer of Cryogenic Pressure Vessels
+			</h2>
+			<p class="text-slate-300 mb-6 leading-relaxed">
+				Hebei Runfeng Low Temperature Equipment Co., Ltd. was established in 2005, specializing in design,
+				manufacture, installation, and technical service of cryogenic liquid storage tanks and related equipment.
+				With over 18 years of industry experience, we have become a trusted partner for cryogenic solutions worldwide.
+			</p>
+			<p class="text-slate-300 mb-8 leading-relaxed">
+				Our state-of-the-art production base covers an area of 50,000 square meters, equipped with advanced
+				manufacturing facilities including CNC cutting machines, automatic welding equipment, and comprehensive
+				testing systems. We employ over 200 skilled professionals, including 30+ engineers dedicated to R&D and
+				quality control.
+			</p>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+				<div class="flex items-start gap-3">
+						<div class="mt-1 text-cyan-400">•</div>
+						<div class="text-slate-300">ASME U-Stamp certified manufacturing</div>
+				</div>
+				<div class="flex items-start gap-3">
+						<div class="mt-1 text-cyan-400">•</div>
+						<div class="text-slate-300">ISO 9001:2015 quality management system</div>
+				</div>
+				<div class="flex items-start gap-3">
+						<div class="mt-1 text-cyan-400">•</div>
+						<div class="text-slate-300">Complete in-house testing laboratory</div>
+				</div>
+				<div class="flex items-start gap-3">
+						<div class="mt-1 text-cyan-400">•</div>
+						<div class="text-slate-300">Custom engineering solutions</div>
+				</div>
+			</div>
+
+			<div class="grid grid-cols-3 gap-6 mb-8">
+				<div class="text-center">
+						<div class="text-3xl font-bold text-white">20+</div>
+						<div class="text-slate-400">Years Experience</div>
+				</div>
+				<div class="text-center">
+						<div class="text-3xl font-bold text-white">50+</div>
+						<div class="text-slate-400">Countries Served</div>
+				</div>
+				<div class="text-center">
+						<div class="text-3xl font-bold text-white">200+</div>
+						<div class="text-slate-400">Professional Staff</div>
+				</div>
+			</div>
+
+			<a href="/factory" class="inline-block">
+				<button class="bg-cyan-600 hover:bg-cyan-500 text-white px-6 py-3 rounded-md font-medium transition-colors">
+						Explore Our Factory
+				</button>
+			</a>
+		</div>
+
+		<div>
+			<video
+					src="/videos/factory.mp4"
+					autoplay
+					muted
+					loop
+					playsinline
+					class="w-full h-full object-cover rounded-xl shadow-2xl border border-slate-700 shadow-cyan-500/20"
+					title="Runfeng Cryogenic Video"
+			/>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,85 @@
+---
+
+interface Partner {
+	name: string;
+	logo: string;
+}
+
+const partners: Partner[] = [
+	{ name: 'Partner 1', logo: '/images/partners/partner1.svg' },
+	{ name: 'Partner 2', logo: '/images/partners/partner2.png' },
+	{ name: 'Partner 3', logo: '/images/partners/partner3.png' },
+	{ name: 'Partner 4', logo: '/images/partners/partner4.png' },
+	{ name: 'Partner 5', logo: '/images/partners/partner5.svg' },
+	{ name: 'Partner 6', logo: '/images/partners/partner6.png' },
+	{ name: 'Partner 7', logo: '/images/partners/partner7.png' },
+	{ name: 'Partner 8', logo: '/images/partners/partner8.png' },
+];
+---
+
+<section class="partner-parallax py-16 relative overflow-hidden">
+	<div class="container mx-auto px-6 relative z-10">
+		<!-- 标题 -->
+		<div class="text-center mb-10">
+			<span class="text-sm font-semibold text-slate-400 uppercase tracking-widest">
+				Trusted By Industry Leaders
+			</span>
+		</div>
+
+		<!-- 滚动容器 -->
+		<div class="relative">
+			<!-- 渐变遮罩 -->
+			<div class="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-transparent to-transparent z-10 pointer-events-none"></div>
+			<div class="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-transparent to-transparent z-10 pointer-events-none"></div>
+			
+			<!-- 滚动轨道 -->
+			<div class="flex animate-scroll">
+				{[...partners, ...partners, ...partners].map((partner, index) => (
+					<div class="flex-shrink-0 w-48 h-20 flex items-center justify-center px-6 group">
+						<img 
+							src={partner.logo || 'https://placehold.co/160x60/1e293b/64748b?text=Partner'} 
+							alt={partner.name}
+							class="max-h-12 max-w-full object-contain opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300"
+							onError={(e) => {
+								(e.target as HTMLImageElement).src = 'https://placehold.co/160x60/1e293b/64748b?text=Partner';
+							}}
+						/>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+
+	<style>
+		.partner-parallax {
+			background-image: url('/images/hero/factory-view1.jpg');
+			background-size: cover;
+			background-position: center;
+			background-attachment: fixed;
+		}
+		
+		.partner-parallax::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background: rgba(15, 23, 42, 0.7);
+			backdrop-filter: blur(4px);
+			z-index: 1;
+		}
+
+		@keyframes scroll {
+			0% {
+				transform: translateX(0);
+			}
+			100% {
+				transform: translateX(-33.33%);
+			}
+		}
+		.animate-scroll {
+			animation: scroll 40s linear infinite;
+		}
+		.animate-scroll:hover {
+			animation-play-state: paused;
+		}
+	</style>
+</section>

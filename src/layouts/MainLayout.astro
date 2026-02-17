@@ -1,0 +1,21 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+    <slot name="head" />
+    <Navbar />
+    <main class="min-h-screen">
+        <slot />
+    </main>
+    <Footer />
+</BaseLayout>

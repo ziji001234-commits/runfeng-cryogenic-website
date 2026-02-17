@@ -1,0 +1,140 @@
+---
+interface Certificate {
+	id: string;
+	name: string;
+	issuer: string;
+	image: string;
+}
+
+interface CertificatesSectionProps {
+	title?: string;
+	description?: string;
+	certificates?: Certificate[];
+}
+
+const { 
+	title = 'Internationally Certified',
+	description = 'Global Quality Standards',
+	certificates = [
+		{
+			id: 'cert-1',
+			name: 'ISO 9001:2015',
+			issuer: 'Quality Management System',
+			image: 'https://placehold.co/300x400/003366/ffffff?text=ISO+9001',
+		},
+		{
+			id: 'cert-2',
+			name: 'ASME U Stamp',
+			issuer: 'American Society of Mechanical Engineers',
+			image: 'https://placehold.co/300x400/003366/ffffff?text=ASME+U',
+		},
+		{
+			id: 'cert-3',
+			name: 'GB Standard',
+			issuer: 'Chinese National Standard',
+			image: 'https://placehold.co/300x400/003366/ffffff?text=GB+Standard',
+		},
+		{
+			id: 'cert-4',
+			name: 'CE Mark',
+			issuer: 'European Conformity',
+			image: 'https://placehold.co/300x400/003366/ffffff?text=CE+Mark',
+		},
+	]
+} = Astro.props;
+---
+
+<section class="py-20 bg-white">
+	<div class="container mx-auto px-6">
+		<div class="text-center max-w-4xl mx-auto mb-16">
+			<span class="text-[#00AEEF] font-bold tracking-widest uppercase text-sm">Quality</span>
+			<h2 class="text-4xl md:text-5xl font-black text-[#003366] mt-4 mb-6">
+				{title}
+			</h2>
+			<p class="text-xl text-slate-600 leading-relaxed">
+				{description}
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+			{certificates.map((cert) => (
+				<div class="group perspective-1000">
+					<div class="relative h-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+						<div class="absolute inset-0 backface-hidden">
+							<div class="bg-gradient-to-br from-slate-50 to-white rounded-3xl p-8 h-full shadow-lg border-2 border-slate-100 hover:border-[#00AEEF]/30 transition-all duration-300">
+								<div class="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl mb-6">
+									<img
+										src={cert.image}
+										alt={cert.name}
+										class="w-full h-full object-contain p-8 transition-transform duration-500 group-hover:scale-110"
+									/>
+								</div>
+								<div class="text-center">
+									<h3 class="text-xl font-black text-[#003366] mb-2 group-hover:text-[#00AEEF] transition-colors">
+										{cert.name}
+									</h3>
+									<p class="text-slate-600 text-sm">
+										{cert.issuer}
+									</p>
+								</div>
+							</div>
+						</div>
+						
+						<div class="absolute inset-0 backface-hidden rotate-y-180">
+							<div class="bg-gradient-to-br from-[#003366] to-[#004466] rounded-3xl p-8 h-full shadow-2xl flex flex-col items-center justify-center text-center">
+								<div class="w-20 h-20 bg-[#00AEEF] rounded-2xl flex items-center justify-center text-4xl mb-6 shadow-lg shadow-[#00AEEF]/30">
+									✓
+								</div>
+								<h3 class="text-2xl font-black text-white mb-4">
+									{cert.name}
+								</h3>
+								<p class="text-slate-300 text-sm leading-relaxed mb-6">
+									{cert.issuer}
+								</p>
+								<div class="w-16 h-1 bg-[#00AEEF] rounded-full mb-6" />
+								<p class="text-slate-400 text-xs uppercase tracking-wider">
+									Verified & Certified
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
+		
+		<div class="mt-16 text-center">
+			<p class="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+				We hold the highest level of manufacturing certifications to ensure compliance with international pressure vessel codes.
+			</p>
+			<a href="https://asme.org" target="_blank" rel="noopener noreferrer" class="inline-flex items-center mt-6 px-8 py-4 bg-[#003366] text-white font-bold rounded-xl hover:bg-[#00AEEF] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1">
+				Verify our ASME status
+				<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2">
+					<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h4l3 3 4 4H6a2 2 0 01-2-2V5a2 2 0 012-2h4l3 3 4 4H6z"></path>
+					<path d="M10 21v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h4l3 3 4 4H6a2 2 0 002-2V5a2 2 0 002-2h4l3 3 4 4H6z"></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.perspective-1000 {
+		perspective: 1000px;
+	}
+	
+	.transform-style-3d {
+		transform-style: preserve-3d;
+	}
+	
+	.backface-hidden {
+		backface-visibility: hidden;
+	}
+	
+	.rotate-y-180 {
+		transform: rotateY(180deg);
+	}
+	
+	.group:hover .group-hover\:rotate-y-180 {
+		transform: rotateY(180deg);
+	}
+</style>

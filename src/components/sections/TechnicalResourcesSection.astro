@@ -1,0 +1,119 @@
+---
+interface Resource {
+	id: string;
+	title: string;
+	description: string;
+	icon: string;
+	link: string;
+	fileSize: string;
+	fileType: string;
+}
+
+interface TechnicalResourcesSectionProps {
+	title?: string;
+	description?: string;
+	resources?: Resource[];
+}
+
+const { 
+	title = 'Technical Support & Downloads',
+	description = 'Access detailed specifications and engineering drawings instantly',
+	resources = [
+		{
+			id: 'resource-1',
+			title: 'DPL450-175 Technical Drawing',
+			description: 'Complete technical drawing for DPL450-175 cryogenic cylinder',
+			icon: '📄',
+			link: '/resources/dpl450-175-technical-drawing.pdf',
+			fileSize: '2.3MB',
+			fileType: 'PDF',
+		},
+		{
+			id: 'resource-2',
+			title: 'DPL450-195 Technical Drawing',
+			description: 'Complete technical drawing for DPL450-195 cryogenic cylinder',
+			icon: '📄',
+			link: '/resources/dpl450-195-technical-drawing.pdf',
+			fileSize: '2.4MB',
+			fileType: 'PDF',
+		},
+		{
+			id: 'resource-3',
+			title: 'DPL450-210 Spec Sheet',
+			description: 'Detailed specifications for DPL450-210 cryogenic cylinder',
+			icon: '📋',
+			link: '/resources/dpl450-210-spec-sheet.pdf',
+			fileSize: '2.5MB',
+			fileType: 'PDF',
+		},
+		{
+			id: 'resource-4',
+			title: 'Installation Guide',
+			description: 'Step-by-step installation instructions for all products',
+			icon: '📋',
+			link: '/resources/installation-guide.pdf',
+			fileSize: '3.2MB',
+			fileType: 'PDF',
+		},
+	]
+} = Astro.props;
+---
+
+<section class="py-20 bg-gradient-to-b from-slate-50 to-white">
+	<div class="container mx-auto px-6">
+		<div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+			<div>
+				<span class="text-[#00AEEF] font-bold tracking-widest uppercase text-sm">Resources</span>
+				<h2 class="text-4xl md:text-5xl font-black text-[#003366] mt-2">
+					{title}
+				</h2>
+			</div>
+			<p class="text-lg text-slate-600 max-w-xl">
+				{description}
+			</p>
+		</div>
+
+		<div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+			{resources.map((resource, index) => (
+				<a href={resource.link} class={`group flex items-center gap-6 p-6 hover:bg-gradient-to-r hover:from-[#003366]/5 hover:to-transparent transition-all duration-300 ${index !== resources.length - 1 ? 'border-b border-slate-100' : ''}`}>
+					<div class="flex-shrink-0">
+						<div class="w-16 h-16 bg-gradient-to-br from-[#003366] to-[#004466] rounded-2xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+							{resource.icon}
+						</div>
+					</div>
+					
+					<div class="flex-1 min-w-0">
+						<h3 class="text-lg font-black text-[#003366] mb-1 group-hover:text-[#00AEEF] transition-colors truncate">
+							{resource.title}
+						</h3>
+						<p class="text-slate-600 text-sm truncate">
+							{resource.description}
+						</p>
+					</div>
+					
+					<div class="flex items-center gap-6 flex-shrink-0">
+						<div class="hidden md:flex items-center gap-4 text-sm text-slate-500">
+							<span class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-lg">
+								<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2h-2"></path>
+									<polyline points="14 2 14 22 10 22 10 2"></polyline>
+								</svg>
+								{resource.fileType}
+							</span>
+							<span class="px-3 py-1.5 bg-slate-100 rounded-lg">
+								{resource.fileSize}
+							</span>
+						</div>
+						
+						<div class="w-12 h-12 bg-[#003366] text-white rounded-xl flex items-center justify-center hover:bg-[#00AEEF] transition-colors shadow-lg group-hover:scale-110 group-hover:shadow-[#00AEEF]/30 transition-all duration-300">
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+								<polyline points="7 10 12 15 17 10"></polyline>
+							</svg>
+						</div>
+					</div>
+				</a>
+			))}
+		</div>
+	</div>
+</section>

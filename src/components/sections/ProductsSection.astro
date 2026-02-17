@@ -1,0 +1,259 @@
+---
+import { getPage } from '../../lib/wordpress';
+import productsSectionData from '../../data/products-section.json';
+
+interface ProductVariant {
+	name: string;
+	specs: string[];
+	image: string;
+}
+
+interface Product {
+	id: string;
+	name: string;
+	description: string;
+	specs?: string[];
+	variants?: ProductVariant[];
+	image: string;
+	link?: string;
+}
+
+interface ProductsSectionProps {
+	pageSlug?: string;
+	initialProducts?: Product[];
+	title?: string;
+	description?: string;
+}
+
+const { 
+	pageSlug = 'sample-page',
+	initialProducts = [],
+	title: propsTitle,
+	description: propsDescription,
+} = Astro.props;
+
+let title = 'Our Core Products';
+let description = 'High-Performance Cryogenic Equipment & Solutions';
+let wordpressProducts: Product[] = [];
+
+// Fetch data from WordPress API
+const pageData = await getPage(pageSlug);
+if (pageData?.acf && typeof pageData.acf === 'object') {
+	title = pageData.acf.title || title;
+	description = pageData.acf.description || description;
+	
+	if (pageData.acf.products && Array.isArray(pageData.acf.products)) {
+		wordpressProducts = pageData.acf.products.map((wpProduct: any) => ({
+			id: wpProduct.id,
+			name: wpProduct.name,
+			description: wpProduct.description,
+			image: wpProduct.image,
+			link: wpProduct.link,
+			specs: wpProduct.specs?.map((s: any) => s.spec) || [],
+			variants: wpProduct.variants?.map((v: any) => ({
+				name: v.name,
+				specs: v.specs?.map((s: any) => s.spec) || [],
+				image: v.image,
+			})),
+		}));
+	}
+}
+
+// Use WordPress products if available, otherwise use JSON data
+const products = wordpressProducts.length >= 4 ? wordpressProducts : productsSectionData.products;
+---
+<section class="py-20 bg-[#003366]">
+	<div class="container mx-auto px-6">
+		<div class="text-center max-w-3xl mx-auto mb-16">
+			<h2 class="text-3xl font-bold text-white mb-4">{title}</h2>
+			<p class="text-lg text-slate-300">{description}</p>
+		</div>
+
+		<div class="flex h-[600px] w-full overflow-hidden rounded-xl shadow-2xl border border-white/10 bg-[#002244]" id="products-gallery">
+			{products.map((product, index) => {
+				const activeVariantIndex = 0;
+				const activeVariant = product.variants?.[activeVariantIndex];
+				const displayImage = activeVariant?.image || product.image;
+				const displaySpecs = activeVariant?.specs || product.specs || [];
+				
+				return (
+					<div
+						data-product-id={product.id}
+						data-index={index}
+						class="product-item relative h-full transition-[flex-grow] duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] overflow-hidden border-r border-slate-700/50 group flex-[1]"
+					>
+						<div class="absolute inset-0 transition-opacity duration-700 opacity-0 product-bg">
+							<img 
+								src={displayImage || '/images/hero/factory-view1.jpg'} 
+								alt={product.name || 'Product Image'}
+								class="w-full h-full object-cover object-center"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+						</div>
+
+						<div class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#003366]/95 transition-all duration-500 product-collapsed">
+							<span class="text-4xl font-bold text-slate-500 mb-6">0{index + 1}</span>
+							<h3 class="text-xl font-bold text-slate-300 tracking-widest uppercase [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+								{product.name}
+							</h3>
+						</div>
+
+						<div class="absolute inset-0 z-30 flex items-center p-8 lg:p-12 transition-opacity duration-500 delay-100 opacity-0 product-expanded">
+							<div class="min-w-[800px] lg:min-w-[1000px] max-w-[1200px]">
+								<div class="flex items-center gap-4 mb-4">
+									<span class="text-[#00AEEF] font-bold text-lg tracking-widest">0{index + 1} / PRODUCT</span>
+									<div class="h-[1px] w-12 bg-[#00AEEF]/50"></div>
+								</div>
+
+								<h2 class="text-5xl font-bold text-white mb-6 leading-tight drop-shadow-lg whitespace-nowrap">
+									{product.name}
+								</h2>
+
+								<p class="text-slate-200 mb-8 text-lg max-w-lg leading-relaxed border-l-2 border-[#00AEEF] pl-4 drop-shadow-md">
+									{product.description}
+								</p>
+
+								{product.variants && product.variants.length > 0 ? (
+									<div class="flex gap-4 mb-6 border-b border-white/10 pb-4">
+										{product.variants.map((variant, variantIndex) => (
+											<button
+												data-variant-index={variantIndex}
+												class={`variant-tab pb-2 text-lg font-bold transition-all relative ${variantIndex === 0 ? 'text-[#00AEEF]' : 'text-slate-400 hover:text-white'}`}
+											>
+												{variant.name}
+												{variantIndex === 0 ? <span class="absolute bottom-[-17px] left-0 w-full h-[3px] bg-[#00AEEF] rounded-t-full"></span> : null}
+											</button>
+										))}
+									</div>
+								) : null}
+
+								<div class="mb-3 text-sm font-bold text-slate-400 uppercase tracking-wide">
+									Available Specs:
+								</div>
+								<div class="flex flex-wrap gap-3 mb-10 max-w-2xl">
+									{displaySpecs.map((spec) => (
+										<div class="px-3 py-1 bg-white/10 border border-white/20 text-slate-200 text-sm rounded backdrop-blur-md whitespace-nowrap">
+											{spec}
+										</div>
+									))}
+								</div>
+
+								<a href={product.link || '/products/' + product.id} class="inline-block">
+									<button class="px-8 py-3 bg-[#00AEEF] text-white rounded-full hover:bg-[#0090D0] transition-colors shadow-[0_0_20px_rgba(0,174,239,0.4)] cursor-pointer">
+										View Details
+									</button>
+								</a>
+							</div>
+						</div>
+					</div>
+				);
+			})}
+		</div>
+	</div>
+
+	<script>
+		// Initialize with the first product's ID found in DOM
+		const firstProduct = document.querySelector('.product-item') as HTMLElement;
+		let activeProductId = firstProduct ? firstProduct.dataset.productId : '';
+		let activeVariants: Record<string, number> = {};
+
+		function activateProduct(productId: string) {
+			activeProductId = productId;
+			updateGallery();
+		}
+
+		function changeVariant(productId: string, variantIndex: number) {
+			activeVariants[productId] = variantIndex;
+			updateGallery();
+		}
+
+		function updateGallery() {
+			const items = document.querySelectorAll('.product-item');
+			items.forEach(el => {
+                const item = el as HTMLElement;
+				const productId = item.dataset.productId || '';
+				const isActive = productId === activeProductId;
+				
+				const bg = item.querySelector('.product-bg') as HTMLElement;
+				const collapsed = item.querySelector('.product-collapsed') as HTMLElement;
+				const expanded = item.querySelector('.product-expanded') as HTMLElement;
+				
+				if (isActive) {
+					item.classList.remove('flex-[1]');
+					item.classList.add('flex-[3.5]');
+                    if(bg) {
+					    bg.classList.remove('opacity-0');
+					    bg.classList.add('opacity-100');
+                    }
+                    if(collapsed) {
+					    collapsed.classList.remove('opacity-100');
+					    collapsed.classList.add('opacity-0', 'pointer-events-none');
+                    }
+                    if(expanded) {
+					    expanded.classList.remove('opacity-0');
+					    expanded.classList.add('opacity-100');
+                    }
+				} else {
+					item.classList.remove('flex-[3.5]');
+					item.classList.add('flex-[1]');
+                    if(bg) {
+					    bg.classList.remove('opacity-100');
+					    bg.classList.add('opacity-0');
+                    }
+                    if(collapsed) {
+					    collapsed.classList.remove('opacity-0', 'pointer-events-none');
+					    collapsed.classList.add('opacity-100');
+                    }
+                    if(expanded) {
+					    expanded.classList.remove('opacity-100');
+					    expanded.classList.add('opacity-0');
+                    }
+				}
+			});
+
+			const variantTabs = document.querySelectorAll('.variant-tab');
+			variantTabs.forEach(el => {
+                const tab = el as HTMLElement;
+                const productItem = tab.closest('.product-item') as HTMLElement;
+				const productId = productItem?.dataset.productId || '';
+				const variantIndex = parseInt(tab.dataset.variantIndex || '0');
+				const isActive = activeVariants[productId] === variantIndex;
+				
+				if (isActive) {
+					tab.classList.add('text-[#00AEEF]');
+					tab.classList.remove('text-slate-400');
+					if (!tab.querySelector('.active-indicator')) {
+						const indicator = document.createElement('span');
+						indicator.className = 'absolute bottom-[-17px] left-0 w-full h-[3px] bg-[#00AEEF] rounded-t-full active-indicator';
+						tab.appendChild(indicator);
+					}
+				} else {
+					tab.classList.remove('text-[#00AEEF]');
+					tab.classList.add('text-slate-400');
+					const indicator = tab.querySelector('.active-indicator');
+					if (indicator) {
+						indicator.remove();
+					}
+				}
+			});
+		}
+
+		document.querySelectorAll('.product-item').forEach(el => {
+            const item = el as HTMLElement;
+			item.addEventListener('mouseenter', () => {
+				activateProduct(item.dataset.productId || '');
+			});
+		});
+
+		document.querySelectorAll('.variant-tab').forEach(el => {
+            const tab = el as HTMLElement;
+			tab.addEventListener('click', (e) => {
+				e.stopPropagation();
+                const productItem = tab.closest('.product-item') as HTMLElement;
+				const productId = productItem?.dataset.productId || '';
+				const variantIndex = parseInt(tab.dataset.variantIndex || '0');
+				changeVariant(productId, variantIndex);
+			});
+		});
+	</script>
+</section>

@@ -1,0 +1,154 @@
+---
+interface Props {
+  type: 'Organization' | 'Product' | 'Article' | 'WebSite' | 'LocalBusiness';
+  data?: Record<string, unknown>;
+}
+
+const { type, data = {} } = Astro.props;
+
+const schemas: Record<string, Record<string, unknown>> = {
+  Organization: {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Runfeng Cryogenic Equipment Co., Ltd.',
+    alternateName: 'Runfeng Cryogenic',
+    url: 'http://huaxiascm.com',
+    logo: 'http://huaxiascm.com/images/logo.png',
+    description: 'Leading manufacturer of cryogenic storage tanks (LOX, LIN, LAr, LCO2, LNG), dewar cylinders, and microbulk systems. ASME U-Stamp certified, ISO 9001:2015 compliant.',
+    foundingDate: '2004',
+    numberOfEmployees: {
+      '@type': 'QuantitativeValue',
+      minValue: 200,
+      maxValue: 500
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'CN',
+      addressRegion: 'Shandong',
+      addressLocality: 'Jining'
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'sales@runfeng.com',
+        availableLanguage: ['English', 'Chinese']
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'technical support',
+        email: 'support@runfeng.com',
+        availableLanguage: ['English', 'Chinese']
+      }
+    ],
+    sameAs: [
+      'https://www.linkedin.com/company/runfeng-cryogenic',
+      'https://www.facebook.com/runfengcryogenic'
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Cryogenic Equipment',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: 'Cryogenic Storage Tanks',
+            description: 'LOX, LIN, LAr, LCO2, LNG storage tanks from 5m³ to 150m³'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: 'Dewar Cylinders',
+            description: 'Cryogenic cylinders from 80L to 500L'
+          }
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Product',
+            name: 'Microbulk Systems',
+            description: 'Integrated gas supply systems from 1000L to 5000L'
+          }
+        }
+      ]
+    }
+  },
+  WebSite: {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Runfeng Cryogenic',
+    url: 'http://huaxiascm.com',
+    description: 'Leading manufacturer of cryogenic storage tanks (LOX, LIN, LAr, LCO2, LNG), dewar cylinders, and microbulk systems. ASME/GB/CE certified.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Runfeng Cryogenic Equipment Co., Ltd.'
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'http://huaxiascm.com/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string'
+    }
+  },
+  LocalBusiness: {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': 'http://huaxiascm.com/#business',
+    name: 'Runfeng Cryogenic Equipment Co., Ltd.',
+    url: 'http://huaxiascm.com',
+    telephone: '+86-537-1234567',
+    email: 'sales@runfeng.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Industrial Zone',
+      addressLocality: 'Jining',
+      addressRegion: 'Shandong',
+      addressCountry: 'CN'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: '35.4',
+      longitude: '116.6'
+    },
+    openingHours: 'Mo-Fr 08:00-18:00',
+    priceRange: '$$',
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.8',
+      reviewCount: '150'
+    }
+  },
+  Product: {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    brand: {
+      '@type': 'Brand',
+      name: 'Runfeng Cryogenic'
+    },
+    manufacturer: {
+      '@type': 'Organization',
+      name: 'Runfeng Cryogenic Equipment Co., Ltd.'
+    },
+    ...data
+  },
+  Article: {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Runfeng Cryogenic',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'http://huaxiascm.com/images/logo.png'
+      }
+    },
+    ...data
+  }
+};
+
+const schema = schemas[type] || schemas.Organization;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

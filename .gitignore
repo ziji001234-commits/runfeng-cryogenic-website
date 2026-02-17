@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Astro
+.astro/
+
+# Cache
+.cache/
+.deploy-cache.json
+
+# Backup
+backup_*/
+
+# Misc
+*.zip
+*.tar.gz
+build.log
+all_fields_dump.txt
